@@ -78,3 +78,7 @@ _Avoid_: void-result, fallible procedure
 **Optional shorthand**:
 `T?` in a type position, meaning an `Option` of everything to its left.
 _Avoid_: nullable type, maybe type
+
+**Pipe**:
+`x |> f(args)`, which passes `x` exactly as written (moved, copied or explicitly borrowed) as the first argument of the call on its right.
+_Avoid_: chain, forward application
