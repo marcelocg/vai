@@ -82,3 +82,7 @@ _Avoid_: nullable type, maybe type
 **Pipe**:
 `x |> f(args)`, which passes `x` exactly as written (moved, copied or explicitly borrowed) as the first argument of the call on its right.
 _Avoid_: chain, forward application
+
+**Span table**:
+The record, produced alongside Generated Rust, of which vai source location each piece of Generated Rust came from.
+_Avoid_: source map (unless the format is literally ECMA-426), line table
