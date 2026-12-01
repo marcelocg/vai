@@ -86,3 +86,7 @@ _Avoid_: chain, forward application
 **Span table**:
 The record, produced alongside Generated Rust, of which vai source location each piece of Generated Rust came from.
 _Avoid_: source map (unless the format is literally ECMA-426), line table
+
+**Blame span**:
+The vai source location that a diagnostic points to when the error falls in code that Sugar synthesized, not code the author wrote.
+_Avoid_: fallback span, origin span (origin is any mapping; blame is the synthesized case)
