@@ -102,3 +102,11 @@ _Avoid_: shim, entry file
 **Staged package**:
 The plain-Rust copy of a vai crate, without `.vai` files or build-time vai tooling, that `cargo vai publish` publishes.
 _Avoid_: dist, compiled crate
+
+**Case class**:
+The category (generic parameter, SCREAMING, UpperCamel, snake) a vai name falls into by its letters alone, which decides how a Dot path is read.
+_Avoid_: naming style, convention (when the rule is meant)
+
+**Predicate name**:
+A function or method name ending in `?`, which returns `bool` and corresponds to a Rust `is_` name.
+_Avoid_: query method, question method
