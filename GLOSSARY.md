@@ -110,3 +110,7 @@ _Avoid_: naming style, convention (when the rule is meant)
 **Predicate name**:
 A function or method name ending in `?`, which returns `bool` and corresponds to a Rust `is_` name.
 _Avoid_: query method, question method
+
+**Pattern test**:
+`expr in pattern`: a check whether a value matches a pattern, binding names only when used as an `if`, `elsif` or `while` condition.
+_Avoid_: if-let, match check
