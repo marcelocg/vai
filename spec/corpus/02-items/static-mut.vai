@@ -1,0 +1,1 @@
+static mut HITS: u32 = 0 # ~ERROR V0202

@@ -1,0 +1,13 @@
+pub trait Meter
+  required def reading() -> u32
+end
+
+pub struct Odometer
+  pub km: u32
+end
+
+impl Meter for Odometer
+  def mut reading() -> u32 # ~ERROR E0053
+    @km
+  end
+end

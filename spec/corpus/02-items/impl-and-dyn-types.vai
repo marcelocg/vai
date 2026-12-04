@@ -1,0 +1,9 @@
+use std.fmt.Display
+
+pub def show(value: impl Display) -> String
+  value.to_string()
+end
+
+pub def boxed(value: i32) -> Box<dyn Display>
+  Box.new(value)
+end

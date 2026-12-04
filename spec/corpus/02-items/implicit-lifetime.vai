@@ -1,0 +1,15 @@
+pub struct Parser
+  pub file: &str
+  pub src: &str
+end
+
+pub enum Token
+  Word(&str)
+  Eof
+end
+
+impl Parser
+  pub def remaining() -> usize
+    @src.len()
+  end
+end

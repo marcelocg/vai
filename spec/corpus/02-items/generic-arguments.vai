@@ -1,0 +1,11 @@
+pub def port(text: &str) -> u16
+  text.parse<u16>().unwrap_or(80)
+end
+
+pub def doubled(values: &[i32]) -> Vec<i32>
+  values.iter().map(|n| n * 2).collect<Vec<_>>()
+end
+
+pub def buffer() -> Vec<u8>
+  Vec<u8>.new()
+end

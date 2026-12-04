@@ -1,0 +1,26 @@
+pub trait Source
+  type Item
+
+  required def mut pull() -> Option<Self.Item>
+end
+
+pub struct Countdown
+  pub left: u32
+end
+
+impl Source for Countdown
+  type Item = u32
+
+  def mut pull() -> Option<u32>
+    if @left == 0
+      None
+    else
+      @left -= 1
+      Some(@left)
+    end
+  end
+end
+
+pub def pull_one<S: Source<Item = u32>>(source: &mut S) -> Option<u32>
+  source.pull()
+end

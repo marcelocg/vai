@@ -1,0 +1,11 @@
+pub struct Parser
+  src: &str
+end
+
+impl Parser
+  pub def mut take_rest() -> &str from @src
+    rest = @src
+    @src = ""
+    rest
+  end
+end

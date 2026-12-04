@@ -1,0 +1,5 @@
+rust { static mut HITS: u32 = 0; }
+
+pub def record_hit()
+  rust { unsafe { HITS += 1 }; }
+end

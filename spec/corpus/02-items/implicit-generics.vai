@@ -1,0 +1,23 @@
+use std.fmt.Debug
+
+pub trait Describe
+  required def describe() -> String
+end
+
+pub struct Wrapper<T>
+  pub inner: T
+end
+
+impl Describe for Wrapper<T> where T: Debug + Clone
+  def describe() -> String
+    format("#{@inner:?}")
+  end
+end
+
+pub def largest(a: T, b: T) -> T where T: Ord
+  if a > b
+    a
+  else
+    b
+  end
+end

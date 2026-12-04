@@ -1,0 +1,25 @@
+@derive(Debug, Clone, Default)
+pub enum Level
+  @default
+  Low
+  High
+end
+
+pub struct Config
+  pub level: Level
+  @allow(dead_code)
+  secret: String
+end
+
+@rustfmt.skip
+pub def identity() -> [i32; 4]
+  [1, 0, 0, 1]
+end
+
+pub mod helpers
+  @!allow(dead_code)
+
+  def unused() -> u32
+    0
+  end
+end

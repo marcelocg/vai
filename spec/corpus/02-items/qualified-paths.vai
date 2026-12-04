@@ -1,0 +1,7 @@
+pub def first<I: Iterator>(mut items: I) -> Option<(I as Iterator).Item>
+  items.next()
+end
+
+pub def no_bytes() -> Vec<u8>
+  (Vec<u8> as Default).default()
+end

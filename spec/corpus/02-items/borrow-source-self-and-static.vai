@@ -1,0 +1,13 @@
+pub struct User
+  name: String
+end
+
+impl User
+  pub def name() -> &str from self
+    &@name
+  end
+
+  pub def self.kind() -> &str from static
+    "user"
+  end
+end

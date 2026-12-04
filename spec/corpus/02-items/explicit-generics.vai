@@ -1,0 +1,11 @@
+pub def smallest<T: Ord>(a: T, b: T) -> T
+  if a < b
+    a
+  else
+    b
+  end
+end
+
+pub def zeros<const N: usize>() -> [u8; N]
+  [0; N]
+end
