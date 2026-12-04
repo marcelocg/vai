@@ -118,3 +118,11 @@ _Avoid_: if-let, match check
 **Inline closure**:
 A single-expression closure written `|args| expr`, as in Rust.
 _Avoid_: lambda, arrow function
+
+**Interpolated string**:
+A string literal containing `#{…}` placeholders. It produces an owned string, while a plain literal is borrowed and static.
+_Avoid_: template string, format string (that is the Rust-side concept)
+
+**Heredoc**:
+A multi-line string literal opened by `<<~TAG` and closed by `TAG`, with common indentation removed.
+_Avoid_: block string, multiline literal
