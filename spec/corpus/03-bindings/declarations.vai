@@ -1,0 +1,7 @@
+pub def volume() -> i64
+  width = 3
+  depth: i64 = 2
+  mut height = 1
+  height = height + 4
+  width * depth * height
+end

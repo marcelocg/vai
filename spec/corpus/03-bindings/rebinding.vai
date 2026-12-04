@@ -1,0 +1,6 @@
+pub def width(text: &str) -> usize
+  input = text
+  input = input.trim()
+  input = input.len()
+  input
+end

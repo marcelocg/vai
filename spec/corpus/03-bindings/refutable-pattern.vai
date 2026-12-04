@@ -1,0 +1,4 @@
+pub def port(value: Option<u16>) -> u16
+  Some(port) = value # ~ERROR E0005
+  port
+end

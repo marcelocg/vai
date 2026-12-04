@@ -1,0 +1,8 @@
+pub def last_sum(pairs: &[(i32, i32)]) -> i32
+  mut a = 0
+  for pair in pairs
+    a, b = *pair # ~ERROR V0302
+    a = a + b
+  end
+  a
+end

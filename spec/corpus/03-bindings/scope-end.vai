@@ -1,0 +1,6 @@
+pub def label(n: i32) -> &str from static
+  if n > 0
+    text = "positive"
+  end
+  text # ~ERROR E0425
+end

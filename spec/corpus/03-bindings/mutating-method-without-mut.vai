@@ -1,0 +1,5 @@
+pub def one_item() -> Vec<i32>
+  items = Vec.new()
+  items.push(1) # ~ERROR E0596
+  items
+end

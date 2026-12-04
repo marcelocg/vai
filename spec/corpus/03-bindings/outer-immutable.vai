@@ -1,0 +1,7 @@
+pub def sum(xs: &[i32]) -> i32
+  total = 0
+  for x in xs
+    total = total + x # ~ERROR V0301
+  end
+  total
+end
