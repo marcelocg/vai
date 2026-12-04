@@ -1,0 +1,3 @@
+pub def owned() -> (String, String)
+  ("a".to_string(), String.from("b"))
+end

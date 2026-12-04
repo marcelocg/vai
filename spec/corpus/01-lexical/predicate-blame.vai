@@ -1,0 +1,5 @@
+pub def unnamed?(text: &str) -> bool
+  text
+    .trim()
+    .blank?() # ~ERROR E0599
+end

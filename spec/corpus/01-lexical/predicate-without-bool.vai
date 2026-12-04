@@ -1,0 +1,6 @@
+pub def ready?() -> i32 # ~ERROR V0102
+  1
+end
+
+pub def done?() # ~ERROR V0102
+end

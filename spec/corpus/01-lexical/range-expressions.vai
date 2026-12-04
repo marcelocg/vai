@@ -1,0 +1,18 @@
+pub def lengths(xs: &[i32]) -> [usize; 6]
+  [
+    xs[1..2].len(),
+    xs[1...2].len(),
+    xs[1..].len(),
+    xs[1...].len(),
+    xs[..2].len(),
+    xs[...2].len(),
+  ]
+end
+
+pub def sum(xs: &[i32]) -> i32
+  mut total = 0
+  for i in 0...xs.len()
+    total = total + xs[i]
+  end
+  total
+end

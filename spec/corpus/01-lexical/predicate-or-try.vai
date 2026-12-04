@@ -1,0 +1,10 @@
+use std.num.ParseIntError
+
+pub def even?(n: i32) -> bool
+  n % 2 == 0
+end
+
+pub def parse_even(text: &str) -> Result<bool, ParseIntError>
+  n: i32 = text.parse()?
+  Ok(even?(n))
+end

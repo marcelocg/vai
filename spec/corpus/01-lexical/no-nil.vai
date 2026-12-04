@@ -1,0 +1,3 @@
+pub def nothing() -> Option<i32>
+  nil # ~ERROR E0425
+end

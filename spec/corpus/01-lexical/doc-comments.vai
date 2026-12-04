@@ -1,0 +1,6 @@
+##! Greets people.
+
+## Returns the greeting.
+pub def greeting() -> &str from static
+  "hello"
+end

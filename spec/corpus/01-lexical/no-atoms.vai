@@ -1,0 +1,7 @@
+pub def open?(code: i32) -> bool
+  state = :open # ~ERROR V0105
+  case state
+  in :open then true # ~ERROR V0105
+  in _ then false
+  end
+end

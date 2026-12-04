@@ -1,0 +1,3 @@
+pub def owned() -> String
+  "a" # ~ERROR E0308
+end

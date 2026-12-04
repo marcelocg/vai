@@ -1,0 +1,3 @@
+pub def name() -> &str from static
+  'vai' # ~ERROR V0106
+end

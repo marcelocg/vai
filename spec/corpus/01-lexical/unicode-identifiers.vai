@@ -1,0 +1,4 @@
+pub def área(größe: i32, 名: i32) -> i32
+  _unused = 0
+  größe * 名
+end

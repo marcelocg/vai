@@ -1,0 +1,3 @@
+pub def ages()
+  ages = { "ana" => 30 } # ~ERROR V0107
+end

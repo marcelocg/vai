@@ -1,0 +1,14 @@
+pub struct Point
+  pub x: i32
+  pub y: i32
+end
+
+pub def points(y: i32) -> Vec<Point>
+  origin = Point { x: 0, y: 0 }
+  raised = Point { y, ..origin }
+  vec(origin, raised)
+end
+
+pub def arrays() -> ([i32; 3], [u8; 4])
+  ([1, 2, 3], [0; 4])
+end

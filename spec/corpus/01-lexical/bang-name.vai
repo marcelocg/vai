@@ -1,0 +1,3 @@
+pub def sort!(items: &mut Vec<i32>) # ~ERROR V0104
+  items.sort()
+end

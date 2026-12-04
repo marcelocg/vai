@@ -1,0 +1,8 @@
+pub def band(n: u32) -> &str from static
+  case n
+  in ...10 then "one digit"
+  in 10..99 then "two digits"
+  in 100...1000 then "three digits"
+  in 1000.. then "more"
+  end
+end

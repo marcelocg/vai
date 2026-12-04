@@ -1,0 +1,21 @@
+use std.ffi.CStr
+
+pub def letter() -> char
+  '\u{e9}'
+end
+
+pub def byte() -> u8
+  b'a'
+end
+
+pub def bytes() -> &[u8; 3] from static
+  b"vai"
+end
+
+pub def c_string() -> &CStr from static
+  c"vai"
+end
+
+pub def raw() -> &str from static
+  r"C:\dir #{not_a_placeholder}"
+end

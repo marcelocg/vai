@@ -1,0 +1,11 @@
+pub LIMIT:f64 = 1.5
+
+pub struct Point
+  pub x:f64
+end
+
+pub def show(limit:f64) -> String
+  e:f64 = std::f64::consts::E
+  p = Point { x:limit }
+  "#{e:e} #{p.x}"
+end
