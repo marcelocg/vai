@@ -1,3 +1,13 @@
-pub def euler() -> f64
-  std::f64::consts::E
+pub def open() -> IO
+  IO::new()
 end
+
+rust {
+pub struct IO;
+
+impl IO {
+    pub fn new() -> IO {
+        IO
+    }
+}
+}

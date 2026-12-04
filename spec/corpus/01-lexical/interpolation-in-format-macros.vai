@@ -1,4 +1,21 @@
+use std.fmt.Write
+
 pub def greet(name: &str)
   println("Hi #{name}, you have #{name.len()} letters")
+  print("#{name}")
+  eprintln("#{name}")
   println("{}")
+end
+
+pub def render(out: &mut String, name: &str) -> Result<(), std.fmt.Error>
+  write(out, "#{name}")?
+  writeln(out, "#{name}")?
+end
+
+pub def wrap(name: &str) -> String
+  format("<#{name}>")
+end
+
+pub def fail(name: &str)
+  panic("no #{name}")
 end
