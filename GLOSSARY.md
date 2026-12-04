@@ -26,7 +26,7 @@ A vai construct with no direct Rust spelling that still lowers to plain Rust wit
 Calling any Rust crate from vai source, and consuming vai code from Rust, with no wrapper layer.
 
 **Block**:
-A closure passed to a call with `do |args| … end`, in the Ruby sense. Definition bodies (`def … end`) are not Blocks.
+A closure written `do |args| … end`, in the Ruby sense: passed as a trailing argument to a call, or used as any expression. Definition bodies (`def … end`) are not Blocks.
 _Avoid_: lambda, do-block (for definition bodies)
 
 **Binding**:
@@ -114,3 +114,7 @@ _Avoid_: query method, question method
 **Pattern test**:
 `expr in pattern`: a check whether a value matches a pattern, binding names only when used as an `if`, `elsif` or `while` condition.
 _Avoid_: if-let, match check
+
+**Inline closure**:
+A single-expression closure written `|args| expr`, as in Rust.
+_Avoid_: lambda, arrow function
