@@ -1,0 +1,7 @@
+pub def longest(x: &str, y: &str) -> &str from x
+  if x.len() > y.len()
+    x
+  else
+    y # ~ERROR E0621
+  end
+end

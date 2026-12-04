@@ -1,0 +1,9 @@
+pub trait Plugin: 'static
+end
+
+pub struct Parser
+  pub src: &str
+end
+
+impl Plugin for Parser # ~ERROR E0478
+end

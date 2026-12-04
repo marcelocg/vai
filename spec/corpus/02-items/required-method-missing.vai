@@ -1,0 +1,10 @@
+pub trait Shape
+  required def area() -> f64
+end
+
+pub struct Square
+  pub side: f64
+end
+
+impl Shape for Square # ~ERROR E0046
+end

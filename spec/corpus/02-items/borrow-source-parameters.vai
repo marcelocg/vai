@@ -1,0 +1,15 @@
+pub struct Parser
+  pub src: &str
+end
+
+pub def longest(x: &str, y: &str) -> &str from x, y
+  if x.len() > y.len()
+    x
+  else
+    y
+  end
+end
+
+pub def parse(src: &str) -> Parser from src
+  Parser { src }
+end

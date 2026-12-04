@@ -1,0 +1,27 @@
+pub struct Account
+  owner: String
+  balance: i64
+end
+
+impl Account
+  pub def self.open(owner: String) -> Account
+    Account { owner, balance: 0 }
+  end
+
+  pub def balance() -> i64
+    @balance
+  end
+
+  pub def mut deposit(amount: i64)
+    @balance += amount
+  end
+
+  pub def own into_owner() -> String
+    @owner
+  end
+
+  pub def own mut with_bonus(amount: i64) -> Account
+    @balance += amount
+    self
+  end
+end

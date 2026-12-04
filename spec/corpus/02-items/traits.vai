@@ -1,0 +1,17 @@
+pub trait Shape
+  required def area() -> f64
+
+  def describe() -> String
+    format("area #{self.area():.1}")
+  end
+end
+
+pub struct Square
+  pub side: f64
+end
+
+impl Shape for Square
+  def area() -> f64
+    @side * @side
+  end
+end

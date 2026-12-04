@@ -1,0 +1,7 @@
+pub def area(width: f64, height: f64) -> f64
+  width * height
+end
+
+pub def greet(name: &str)
+  println("Hello, #{name}")
+end
