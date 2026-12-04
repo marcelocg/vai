@@ -1,0 +1,26 @@
+pub struct Parser
+  pub src: &str
+end
+
+pub struct Search<'a, 'b>
+  pub text: &'a str
+  pub pattern: &'b str
+end
+
+impl Parser
+  pub def done?() -> bool
+    @src.empty?()
+  end
+end
+
+pub def remaining(parser: &Parser) -> usize
+  parser.src.len()
+end
+
+pub def found?(search: &Search) -> bool
+  search.text.contains(search.pattern)
+end
+
+pub def parse(text: &str) -> Parser from text
+  Parser { src: text }
+end

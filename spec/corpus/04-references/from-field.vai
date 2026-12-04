@@ -1,0 +1,18 @@
+pub struct Lexer
+  src: &str
+end
+
+impl Lexer
+  pub def mut next_word() -> Option<&str> from @src
+    word, rest = @src.split_once(' ')?
+    @src = rest
+    Some(word)
+  end
+end
+
+pub def first_two(text: &str) -> Option<(&str, &str)> from text
+  mut lexer = Lexer { src: text }
+  first = lexer.next_word()?
+  second = lexer.next_word()?
+  Some((first, second))
+end

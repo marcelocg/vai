@@ -1,0 +1,15 @@
+pub def longer(left: &str, right: &str) -> &str from left, right
+  if left.len() > right.len()
+    left
+  else
+    right
+  end
+end
+
+pub def without_prefix(text: &str, prefix: &str) -> &str from text
+  text.strip_prefix(prefix).unwrap_or(text)
+end
+
+pub def slot(scores: &mut [u32], index: &usize) -> &mut u32 from scores
+  &mut scores[*index]
+end

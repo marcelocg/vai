@@ -1,0 +1,3 @@
+pub def tail<'a, 'b>(rows: &'a [&'b str]) -> &'a [&'b str]
+  &rows[1..]
+end

@@ -1,0 +1,13 @@
+pub struct Words<'a>
+  pub rest: &'a str
+end
+
+impl<'a> Iterator for Words<'a>
+  type Item = &'a str
+
+  def mut next() -> Option<&'a str>
+    word, rest = @rest.split_once(' ')?
+    @rest = rest
+    Some(word)
+  end
+end
