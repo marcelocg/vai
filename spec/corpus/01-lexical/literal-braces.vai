@@ -1,0 +1,7 @@
+pub def plain() -> &str from static
+  "{x} \#{x}"
+end
+
+pub def interpolated(x: i32) -> String
+  "{x} \#{x} {#{x}}"
+end

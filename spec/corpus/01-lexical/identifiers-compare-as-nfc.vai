@@ -1,0 +1,5 @@
+pub def price() -> i32
+  mut café = 1
+  café = café + 1
+  café
+end

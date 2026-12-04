@@ -1,0 +1,3 @@
+pub def is_ready() -> bool # ~ERROR V0103
+  true
+end

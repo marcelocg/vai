@@ -1,0 +1,9 @@
+pub def texts()
+  plain = <<~TEXT
+    :ok and 'text' are not code here
+  TEXT
+  raw = <<~'TEXT'
+    #{:ok} is not a placeholder here
+  TEXT
+  after = :ok # ~ERROR V0105
+end

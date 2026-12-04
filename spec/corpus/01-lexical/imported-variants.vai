@@ -1,0 +1,13 @@
+use Status.*
+
+pub enum Status
+  Open
+  Closed
+end
+
+pub def open?(status: Status) -> bool
+  case status
+  in Open then true
+  in Closed then false
+  end
+end

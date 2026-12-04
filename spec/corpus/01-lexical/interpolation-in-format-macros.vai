@@ -1,0 +1,4 @@
+pub def greet(name: &str)
+  println("Hi #{name}, you have #{name.len()} letters")
+  println("{}")
+end

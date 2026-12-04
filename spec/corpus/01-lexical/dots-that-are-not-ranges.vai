@@ -1,0 +1,15 @@
+pub struct Point
+  pub x: i32
+  pub y: i32
+end
+
+pub def flat(p: Point) -> Point
+  Point { y: 0, ..p }
+end
+
+pub def first(xs: &[i32]) -> i32
+  case &xs[..]
+  in [x, ..] then *x
+  in [] then 0
+  end
+end

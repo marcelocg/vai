@@ -1,0 +1,3 @@
+pub def euler() -> f64
+  std::f64::consts::E
+end

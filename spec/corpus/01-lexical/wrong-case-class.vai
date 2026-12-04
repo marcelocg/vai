@@ -1,0 +1,17 @@
+pub MaxRetries: u32 = 3 # ~ERROR V0101
+
+pub struct A # ~ERROR V0101
+  pub x: i32
+end
+
+pub struct IO # ~ERROR V0101
+  pub x: i32
+end
+
+pub struct point # ~ERROR V0101
+  pub x: i32
+end
+
+pub def Area() -> i32 # ~ERROR V0101
+  0
+end

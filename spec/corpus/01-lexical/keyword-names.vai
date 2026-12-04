@@ -1,0 +1,6 @@
+use std.ops.Range
+
+pub def shifted_end(let: usize, r: Range<usize>) -> usize
+  r#end = r.end
+  r#end + let
+end

@@ -1,0 +1,4 @@
+# A comment may hold anything: :ok, 'text', "an unterminated string
+pub def status() -> &str from static
+  :ok # ~ERROR V0105
+end

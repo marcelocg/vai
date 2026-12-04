@@ -1,0 +1,13 @@
+pub struct Queue
+  items: Vec<i32>
+end
+
+impl Queue
+  pub def empty?() -> bool
+    @items.empty?()
+  end
+
+  pub def idle?() -> bool
+    @items.is_empty()
+  end
+end

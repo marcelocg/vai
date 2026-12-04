@@ -1,0 +1,12 @@
+pub struct Point
+  pub x: i32
+end
+
+pub def label(count: u32) -> usize
+  text: &str = "#{count} items" # ~ERROR E0308
+  text.len()
+end
+
+pub def show(p: Point) -> String
+  "at #{p}" # ~ERROR E0277
+end
