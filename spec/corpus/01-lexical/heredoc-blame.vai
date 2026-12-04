@@ -1,0 +1,6 @@
+pub def label(count: u32) -> usize
+  text: &str = <<~TEXT # ~ERROR E0308
+    #{count} items
+  TEXT
+  text.len()
+end

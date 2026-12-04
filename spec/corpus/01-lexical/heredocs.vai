@@ -1,0 +1,21 @@
+pub def letter() -> &str from static
+  <<~TEXT
+    Dear reader,
+
+      "Hello"
+    Bye
+  TEXT
+end
+
+pub def greeting(name: &str) -> String
+  <<~TEXT
+    Hi #{name}
+    {#{name.len()}}
+  TEXT
+end
+
+pub def raw() -> &str from static
+  <<~'TEXT'
+    C:\new #{name}
+  TEXT
+end
