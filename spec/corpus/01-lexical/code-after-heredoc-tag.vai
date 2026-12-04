@@ -1,0 +1,11 @@
+pub def letters() -> usize
+  <<~TEXT.trim_end().len()
+    vai
+  TEXT
+end
+
+pub def greet(name: &str)
+  println(<<~TEXT)
+    Hi #{name}
+  TEXT
+end

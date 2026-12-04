@@ -12,7 +12,13 @@ Lowering is syntactic (ADR 0006), so a literal's Rust type must follow from its 
   - Inside known formatting macros, the string merges straight into the macro's format string.
   - `{` and `}` in vai strings are always literal (escaped on lowering). `#{}` is the only placeholder, and `\#{` is a literal `#{`.
   - A plain literal is `&'static str`; an interpolated one is a `String`.
-- **Heredocs:** `<<~TAG … TAG` with indentation stripped at compile time, and the raw form `<<~'TAG'`.
+- **Heredocs:** `<<~TAG … TAG` with indentation stripped at compile time, and the raw form `<<~'TAG'`. Details follow Ruby ([Heredoc details](https://github.com/marcelocg/vai/issues/46), added 2026-12-04):
+  - the final newline is kept;
+  - code may follow `<<~TAG` on its line;
+  - blank lines don't count towards the common indentation, and tabs advance to multiples of 8 columns;
+  - the raw form turns off escapes as well as interpolation.
+
+  Generated Rust has one string literal with `\n` escapes.
 - **Other literals are Rust's:**
   - chars, byte, C and raw strings, escapes;
   - numbers with suffixes;

@@ -576,7 +576,101 @@ Open: the other Known macros that take a format string, and colons, quotes or no
 
 ### Heredocs
 
-A Heredoc is a multi-line string between `<<~TAG` and `TAG`. Its common indentation is removed at compile time. It may contain placeholders, and then it lowers to `format!` like any Interpolated string. `<<~'TAG'` opens a raw Heredoc.
+A Heredoc is a multi-line string. It starts on the line after `<<~TAG` and ends at a line holding only `TAG`. It follows Ruby's rules:
+
+- The newline before the closing `TAG` is part of the string.
+- The indentation of the least-indented line is removed from every line at compile time. Blank lines don't count towards it. A tab advances to the next multiple of 8 columns.
+- It may contain escapes and placeholders. With placeholders it is an Interpolated string.
+- `<<~'TAG'` opens a raw Heredoc, which has neither escapes nor placeholders.
+
+It lowers to a one-line Rust string.
+
+<!-- corpus: 01-lexical/heredocs -->
+```vai
+pub def letter() -> &str from static
+  <<~TEXT
+    Dear reader,
+
+      "Hello"
+    Bye
+  TEXT
+end
+
+pub def greeting(name: &str) -> String
+  <<~TEXT
+    Hi #{name}
+    {#{name.len()}}
+  TEXT
+end
+
+pub def raw() -> &str from static
+  <<~'TEXT'
+    C:\new #{name}
+  TEXT
+end
+```
+
+```rust
+pub fn letter() -> &'static str {
+    "Dear reader,\n\n  \"Hello\"\nBye\n"
+}
+
+pub fn greeting(name: &str) -> String {
+    format!("Hi {name}\n{{{}}}\n", name.len())
+}
+
+pub fn raw() -> &'static str {
+    "C:\\new #{name}\n"
+}
+```
+
+Below, `one` is indented by a tab and `two` by eight spaces.
+
+<!-- corpus: 01-lexical/heredoc-tabs -->
+```vai
+pub def lines() -> &str from static
+  <<~TEXT
+	one
+        two
+          three
+  TEXT
+end
+```
+
+```rust
+pub fn lines() -> &'static str {
+    "one\ntwo\n  three\n"
+}
+```
+
+The rest of the line after `<<~TAG` is ordinary code.
+
+<!-- corpus: 01-lexical/code-after-heredoc-tag -->
+```vai
+pub def letters() -> usize
+  <<~TEXT.trim_end().len()
+    vai
+  TEXT
+end
+
+pub def greet(name: &str)
+  println(<<~TEXT)
+    Hi #{name}
+  TEXT
+end
+```
+
+```rust
+pub fn letters() -> usize {
+    "vai\n".trim_end().len()
+}
+
+pub fn greet(name: &str) {
+    println!("Hi {name}\n");
+}
+```
+
+The body is text, never code.
 
 <!-- corpus: 01-lexical/heredoc-body-is-text -->
 ```vai
@@ -590,8 +684,6 @@ pub def texts()
   after = :ok # ~ERROR V0105
 end
 ```
-
-Open: the exact text a Heredoc produces ([#46](https://github.com/marcelocg/vai/issues/46)). Cases with Generated Rust wait for that decision.
 
 ### Numbers, booleans and unit
 
@@ -928,6 +1020,22 @@ pub fn show(p: Point) -> String {
     format!("at {p}")
 }
 ```
+<!-- corpus: 01-lexical/heredoc-blame -->
+```vai
+pub def label(count: u32) -> usize
+  text: &str = <<~TEXT # ~ERROR E0308
+    #{count} items
+  TEXT
+  text.len()
+end
+```
+
+```rust
+pub fn label(count: u32) -> usize {
+    let text: &str = format!("{count} items\n");
+    text.len()
+}
+```
 <!-- corpus: 01-lexical/predicate-blame -->
 ```vai
 pub def unnamed?(text: &str) -> bool
@@ -960,8 +1068,6 @@ pub fn steps() {
 ```
 
 Diagnostics show `is_x` as `x?`, but keep Rust's range spelling (`..=`, `RangeInclusive`).
-
-The Heredoc case also waits for [#46](https://github.com/marcelocg/vai/issues/46).
 
 ## vai error codes
 
