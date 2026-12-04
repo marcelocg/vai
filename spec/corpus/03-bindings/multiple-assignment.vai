@@ -1,0 +1,11 @@
+pub def rebound(pair: (i32, i32)) -> i32
+  a, b = pair
+  a, b = b, a
+  a - b
+end
+
+pub def mutated(pair: (i32, i32)) -> i32
+  mut a, b = pair
+  a = a + b
+  a
+end

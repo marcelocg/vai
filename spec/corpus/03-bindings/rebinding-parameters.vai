@@ -1,0 +1,7 @@
+pub def print_all(prefix: &str, names: &[&str])
+  prefix = prefix.trim()
+  for name in names
+    name = name.trim()
+    println("#{prefix} #{name}")
+  end
+end

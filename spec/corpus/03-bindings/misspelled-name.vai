@@ -1,0 +1,8 @@
+pub def clamped(n: i32) -> i32
+  mut total = n
+  total = total * 2
+  if total > 100
+    totl = 100 # ~WARN unused_variables
+  end
+  total
+end

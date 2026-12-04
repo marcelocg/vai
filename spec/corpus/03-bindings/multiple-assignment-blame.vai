@@ -1,0 +1,5 @@
+pub def span(xs: &[usize]) -> usize
+  first, last = xs # ~ERROR E0308
+    .len()
+  last - first
+end

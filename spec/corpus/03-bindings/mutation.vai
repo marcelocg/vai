@@ -1,0 +1,9 @@
+pub def sum_positive(xs: &[i32]) -> i32
+  mut total = 0
+  for x in xs
+    if *x > 0
+      total = total + x
+    end
+  end
+  total
+end
