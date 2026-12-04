@@ -400,7 +400,42 @@ impl<'a> Parser<'a> {
 }
 ```
 
-**Blame span:** the `from` clause. No case pins it yet: the rustc errors that fall on it have no code to annotate ([#43](https://github.com/marcelocg/vai/issues/43)). The most common mistake, returning a reference that `from` doesn't name, is reported on the returned expression instead:
+**Blame span:** the `from` clause. Here the trait promises a `'static` result and the impl borrows from `self`:
+
+<!-- corpus: 02-items/borrow-source-mismatch -->
+```vai
+pub trait Label
+  required def label() -> &str from static
+end
+
+pub struct User
+  pub name: String
+end
+
+impl Label for User
+  def label() -> &str from self # ~ERROR
+    &@name
+  end
+end
+```
+
+```rust
+pub trait Label {
+    fn label(&self) -> &'static str;
+}
+
+pub struct User {
+    pub name: String,
+}
+
+impl Label for User {
+    fn label<'a>(&'a self) -> &'a str {
+        &self.name
+    }
+}
+```
+
+Returning a reference that `from` doesn't name is reported on the returned expression instead:
 
 <!-- corpus: 02-items/borrow-source-missing -->
 ```vai
@@ -911,7 +946,7 @@ The name is checked against its Case class:
 
 <!-- corpus: 02-items/static-wrong-case -->
 ```vai
-static limit: u32 = 10 # ~ERROR V0203
+static limit: u32 = 10 # ~ERROR V0101
 ```
 
 A static is an immutable binding from an outer scope, so assigning to it is an error:
@@ -921,7 +956,7 @@ A static is an immutable binding from an outer scope, so assigning to it is an e
 static LIMIT: u32 = 10
 
 pub def raise_limit()
-  LIMIT = 20 # ~ERROR V0201
+  LIMIT = 20 # ~ERROR V0301
 end
 ```
 
@@ -1025,10 +1060,8 @@ Inside a function body, `@name` is a field of `self`, never an attribute.
 
 ## vai error codes
 
-The numbers are provisional until [#43](https://github.com/marcelocg/vai/issues/43) is decided.
+| Code | Error |
+|---|---|
+| `V0202` | `static mut` in vai source |
 
-| Code | Error | Shared with |
-|---|---|---|
-| `V0201` | Assignment to a static | chapter 03 (immutable outer binding) |
-| `V0202` | `static mut` in vai source | |
-| `V0203` | Declaration in the wrong Case class | chapter 01 |
+This chapter also uses `V0101` (wrong Case class, chapter 01) and `V0301` (assignment to an immutable binding from an outer scope, chapter 03).
