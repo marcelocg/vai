@@ -6,3 +6,10 @@ pub fn band(n: u32) -> &'static str {
         1000.. => "more",
     }
 }
+
+pub fn is_small(n: u32) -> bool {
+    match n {
+        ..=9 => true,
+        10.. => false,
+    }
+}

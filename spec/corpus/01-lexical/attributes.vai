@@ -1,15 +1,17 @@
-@!allow(dead_code)
+mod counter
+  @!allow(dead_code)
 
-@derive(Debug, Clone, std::default::Default)
-struct Counter
-  @doc(hidden)
-  count: u32
-end
+  @derive(Debug, Clone, std::default::Default)
+  struct Counter
+    @doc(hidden)
+    count: u32
+  end
 
-impl Counter
-  @rustfmt.skip
-  @must_use
-  def value() -> u32
-    @count
+  impl Counter
+    @rustfmt.skip
+    @must_use
+    def value() -> u32
+      @count
+    end
   end
 end

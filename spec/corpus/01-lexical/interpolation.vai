@@ -3,5 +3,5 @@ pub def plain() -> &str from static
 end
 
 pub def line(name: &str, price: f64, match: u32) -> String
-  "#{name} (#{match}): #{price:.2} #{price * 1.1:.2}"
+  "#{name} (#{match}): #{price:.2} #{name:?} #{price * 1.1:.2}"
 end

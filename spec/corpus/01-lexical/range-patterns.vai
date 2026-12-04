@@ -6,3 +6,10 @@ pub def band(n: u32) -> &str from static
   in 1000.. then "more"
   end
 end
+
+pub def small?(n: u32) -> bool
+  case n
+  in ..9 then true
+  in 10... then false
+  end
+end

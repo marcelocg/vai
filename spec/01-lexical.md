@@ -18,20 +18,24 @@ end
 
 <!-- corpus: 01-lexical/doc-comments -->
 ```vai
-##! Greets people.
+pub mod greetings
+  ##! Greets people.
 
-## Returns the greeting.
-pub def greeting() -> &str from static
-  "hello"
+  ## Returns the greeting.
+  pub def greeting() -> &str from static
+    "hello"
+  end
 end
 ```
 
 ```rust
-//! Greets people.
+pub mod greetings {
+    //! Greets people.
 
-/// Returns the greeting.
-pub fn greeting() -> &'static str {
-    "hello"
+    /// Returns the greeting.
+    pub fn greeting() -> &'static str {
+        "hello"
+    }
 }
 ```
 
@@ -39,7 +43,7 @@ Open: whether plain comments appear in Generated Rust, and what `###` means ([#4
 
 ## Attributes
 
-An attribute is `@name` or `@name(args)`, on the line before an item or field. An inner attribute, which applies to the enclosing module, is `@!name(args)`.
+An attribute is `@name` or `@name(args)`, on the line before an item or field. An inner attribute, which applies to the enclosing module, is `@!name(args)`. Crate-level ones go in the Root stub, not in vai source.
 
 - The name is a Dot path: `@rustfmt.skip`.
 - The arguments are Rust tokens, copied unchanged. Paths inside them use `::`.
@@ -47,37 +51,41 @@ An attribute is `@name` or `@name(args)`, on the line before an item or field. A
 
 <!-- corpus: 01-lexical/attributes -->
 ```vai
-@!allow(dead_code)
+mod counter
+  @!allow(dead_code)
 
-@derive(Debug, Clone, std::default::Default)
-struct Counter
-  @doc(hidden)
-  count: u32
-end
+  @derive(Debug, Clone, std::default::Default)
+  struct Counter
+    @doc(hidden)
+    count: u32
+  end
 
-impl Counter
-  @rustfmt.skip
-  @must_use
-  def value() -> u32
-    @count
+  impl Counter
+    @rustfmt.skip
+    @must_use
+    def value() -> u32
+      @count
+    end
   end
 end
 ```
 
 ```rust
-#![allow(dead_code)]
+mod counter {
+    #![allow(dead_code)]
 
-#[derive(Debug, Clone, std::default::Default)]
-struct Counter {
-    #[doc(hidden)]
-    count: u32,
-}
+    #[derive(Debug, Clone, std::default::Default)]
+    struct Counter {
+        #[doc(hidden)]
+        count: u32,
+    }
 
-impl Counter {
-    #[rustfmt::skip]
-    #[must_use]
-    fn value(&self) -> u32 {
-        self.count
+    impl Counter {
+        #[rustfmt::skip]
+        #[must_use]
+        fn value(&self) -> u32 {
+            self.count
+        }
     }
 }
 ```
@@ -124,7 +132,7 @@ pub fn price() -> i32 {
 
 ### Names in Generated Rust
 
-A vai name maps to a Rust name in one of three ways, and no two vai names map to the same Rust name:
+A vai name maps to a Rust name in one of three ways, and no two names declared in vai map to the same Rust name:
 
 | vai name | Rust name |
 |---|---|
@@ -216,18 +224,36 @@ pub def Area() -> i32 # ~ERROR V0101
 end
 ```
 
-Rust crates may have names that break these rules. Reach them with a `::` path. `E` below is a const, but its letters make it a generic parameter.
+Rust code may have names that break these rules. Reach them with a `::` path. `IO` below is a type declared in a Rust escape, but its letters make it SCREAMING, so `IO.new()` would be a method call on a const.
 
 <!-- corpus: 01-lexical/foreign-unconventional-name -->
 ```vai
-pub def euler() -> f64
-  std::f64::consts::E
+pub def open() -> IO
+  IO::new()
 end
+
+rust {
+pub struct IO;
+
+impl IO {
+    pub fn new() -> IO {
+        IO
+    }
+}
+}
 ```
 
 ```rust
-pub fn euler() -> f64 {
-    std::f64::consts::E
+pub fn open() -> IO {
+    IO::new()
+}
+
+pub struct IO;
+
+impl IO {
+    pub fn new() -> IO {
+        IO
+    }
 }
 ```
 
@@ -311,7 +337,7 @@ end
 
 A vai function or method can't be declared as `is_x`. Declare `x?` instead (`V0103`).
 
-<!-- corpus: 01-lexical/declared-is-name -->
+<!-- corpus: 01-lexical/declared-is-prefix -->
 ```vai
 pub def is_ready() -> bool # ~ERROR V0103
   true
@@ -319,6 +345,19 @@ end
 ```
 
 Names can't end in `!` (`V0104`). `name!(…)` is always a macro call.
+
+<!-- corpus: 01-lexical/macro-escape -->
+```vai
+pub def greet()
+  println!("hello")
+end
+```
+
+```rust
+pub fn greet() {
+    println!("hello");
+}
+```
 
 <!-- corpus: 01-lexical/bang-name -->
 ```vai
@@ -357,6 +396,10 @@ pub def c_string() -> &CStr from static
   c"vai"
 end
 
+pub def quoted() -> &str from static
+  r#"say "go""#
+end
+
 pub def raw() -> &str from static
   r"C:\dir #{not_a_placeholder}"
 end
@@ -379,6 +422,10 @@ pub fn bytes() -> &'static [u8; 3] {
 
 pub fn c_string() -> &'static CStr {
     c"vai"
+}
+
+pub fn quoted() -> &'static str {
+    r#"say "go""#
 }
 
 pub fn raw() -> &'static str {
@@ -436,7 +483,7 @@ pub def plain() -> &str from static
 end
 
 pub def line(name: &str, price: f64, match: u32) -> String
-  "#{name} (#{match}): #{price:.2} #{price * 1.1:.2}"
+  "#{name} (#{match}): #{price:.2} #{name:?} #{price * 1.1:.2}"
 end
 ```
 
@@ -446,7 +493,7 @@ pub fn plain() -> &'static str {
 }
 
 pub fn line(name: &str, price: f64, r#match: u32) -> String {
-    format!("{name} ({match}): {price:.2} {:.2}", price * 1.1)
+    format!("{name} ({match}): {price:.2} {name:?} {:.2}", price * 1.1)
 }
 ```
 
@@ -473,24 +520,59 @@ pub fn interpolated(x: i32) -> String {
 }
 ```
 
-Inside `println`, `print`, `eprintln`, `format`, `write`, `writeln` and `panic`, the string becomes the macro's own format string, with no inner `format!`. Braces are literal there too, so `println("{}")` prints `{}`.
+Inside `println`, `print`, `eprintln`, `format`, `write`, `writeln` and `panic`, which are Known macros, the string becomes the macro's own format string, with no inner `format!`. Braces are literal there too, so `println("{}")` prints `{}`.
 
 <!-- corpus: 01-lexical/interpolation-in-format-macros -->
 ```vai
+use std.fmt.Write
+
 pub def greet(name: &str)
   println("Hi #{name}, you have #{name.len()} letters")
+  print("#{name}")
+  eprintln("#{name}")
   println("{}")
+end
+
+pub def render(out: &mut String, name: &str) -> Result<(), std.fmt.Error>
+  write(out, "#{name}")?
+  writeln(out, "#{name}")?
+end
+
+pub def wrap(name: &str) -> String
+  format("<#{name}>")
+end
+
+pub def fail(name: &str)
+  panic("no #{name}")
 end
 ```
 
 ```rust
+use std::fmt::Write;
+
 pub fn greet(name: &str) {
     println!("Hi {name}, you have {} letters", name.len());
+    print!("{name}");
+    eprintln!("{name}");
     println!("{{}}");
+}
+
+pub fn render(out: &mut String, name: &str) -> Result<(), std::fmt::Error> {
+    write!(out, "{name}")?;
+    writeln!(out, "{name}")?;
+    Ok(())
+}
+
+pub fn wrap(name: &str) -> String {
+    format!("<{name}>")
+}
+
+pub fn fail(name: &str) {
+    panic!("no {name}");
 }
 ```
 
-Open: the other macros that take a format string, and colons, quotes or nothing inside a placeholder ([#48](https://github.com/marcelocg/vai/issues/48)).
+Open: the other Known macros that take a format string, and colons, quotes or nothing inside a placeholder ([#48](https://github.com/marcelocg/vai/issues/48)).
 
 ### Heredocs
 
@@ -657,6 +739,13 @@ pub def band(n: u32) -> &str from static
   in 1000.. then "more"
   end
 end
+
+pub def small?(n: u32) -> bool
+  case n
+  in ..9 then true
+  in 10... then false
+  end
+end
 ```
 
 ```rust
@@ -666,6 +755,13 @@ pub fn band(n: u32) -> &'static str {
         10..=99 => "two digits",
         100..1000 => "three digits",
         1000.. => "more",
+    }
+}
+
+pub fn is_small(n: u32) -> bool {
+    match n {
+        ..=9 => true,
+        10.. => false,
     }
 }
 ```
@@ -755,7 +851,7 @@ pub fn show(limit: f64) -> String {
 }
 ```
 
-To write variants without their enum's name, import them with `use`.
+To write short variant names, import them with `use`. This is the recommended style with `case`.
 
 <!-- corpus: 01-lexical/imported-variants -->
 ```vai
@@ -862,13 +958,13 @@ pub fn steps() {
 }
 ```
 
-rustc's messages keep Rust's range spelling (`..=`, `RangeInclusive`).
+Diagnostics show `is_x` as `x?`, but keep Rust's range spelling (`..=`, `RangeInclusive`).
 
 The Heredoc case also waits for [#46](https://github.com/marcelocg/vai/issues/46).
 
 ## vai error codes
 
-The numbers are provisional ([#49](https://github.com/marcelocg/vai/issues/49)).
+These codes are provisional ([#43](https://github.com/marcelocg/vai/issues/43)).
 
 | Code | Error |
 |---|---|

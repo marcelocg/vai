@@ -16,6 +16,10 @@ pub def c_string() -> &CStr from static
   c"vai"
 end
 
+pub def quoted() -> &str from static
+  r#"say "go""#
+end
+
 pub def raw() -> &str from static
   r"C:\dir #{not_a_placeholder}"
 end
