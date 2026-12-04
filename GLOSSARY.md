@@ -130,3 +130,11 @@ _Avoid_: block string, multiline literal
 **Rust escape**:
 A `rust { … }` region of vai source whose contents are Rust, copied into Generated Rust unchanged, as an expression or as items.
 _Avoid_: raw block, inline Rust, unsafe block
+
+**Corpus case**:
+One golden-corpus example: vai source plus its expected Generated Rust and/or expected-diagnostic annotations. The source of truth for the behaviour the spec describes.
+_Avoid_: fixture, sample, test (the compiler's tests are built from cases)
+
+**vai error code**:
+A `V####` identifier for an error vai itself reports (before rustc runs), catalogued in the spec, as rustc's `E####` codes are.
+_Avoid_: lint id, error number
