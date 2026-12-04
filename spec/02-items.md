@@ -234,29 +234,37 @@ impl Parser<'_> {
 }
 ```
 
-**Blame span:** the `&` in the type definition, or the type's name where the type is used. Here the trait requires `'static`, which the Implicit lifetime of `Parser` doesn't satisfy:
+**Blame span:** the `&` in the type definition, or the type's name where the type is used. Here `Accept` requires a `'static` type, which `Parser` isn't because of its Implicit lifetime:
 
 <!-- corpus: 02-items/implicit-lifetime-not-static -->
 ```vai
-pub trait Plugin: 'static
+pub trait Accept<T: 'static>
 end
 
 pub struct Parser
   pub src: &str
 end
 
-impl Plugin for Parser # ~ERROR E0478
+pub struct Sink
+  pub count: u32
+end
+
+impl Accept<Parser> for Sink # ~ERROR E0478
 end
 ```
 
 ```rust
-pub trait Plugin: 'static {}
+pub trait Accept<T: 'static> {}
 
 pub struct Parser<'a> {
     pub src: &'a str,
 }
 
-impl Plugin for Parser<'_> {}
+pub struct Sink {
+    pub count: u32,
+}
+
+impl Accept<Parser<'_>> for Sink {}
 ```
 
 A type that needs two or more distinct lifetimes declares them with Rust's `'a` syntax, which is copied unchanged:
@@ -392,7 +400,7 @@ impl<'a> Parser<'a> {
 }
 ```
 
-**Blame span:** the `from` clause. No case pins it yet. The most common mistake, returning a reference that `from` doesn't name, is reported on the returned expression instead:
+**Blame span:** the `from` clause. No case pins it yet: the rustc errors that fall on it have no code to annotate ([#43](https://github.com/marcelocg/vai/issues/43)). The most common mistake, returning a reference that `from` doesn't name, is reported on the returned expression instead:
 
 <!-- corpus: 02-items/borrow-source-missing -->
 ```vai

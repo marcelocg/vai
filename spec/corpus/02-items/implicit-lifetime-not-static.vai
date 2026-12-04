@@ -1,9 +1,13 @@
-pub trait Plugin: 'static
+pub trait Accept<T: 'static>
 end
 
 pub struct Parser
   pub src: &str
 end
 
-impl Plugin for Parser # ~ERROR E0478
+pub struct Sink
+  pub count: u32
+end
+
+impl Accept<Parser> for Sink # ~ERROR E0478
 end
