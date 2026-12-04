@@ -610,19 +610,20 @@ pub fn literals() -> (u8, i32, i32, i64, f64, bool, ()) {
 }
 ```
 
-There is no `nil`. It is an ordinary name.
+There is no `nil`; use `None`. Writing `nil` as an expression or pattern is an error (`V0108`).
 
 <!-- corpus: 01-lexical/no-nil -->
 ```vai
-pub def nothing() -> Option<i32>
-  nil # ~ERROR E0425
+pub def missing?(value: Option<i32>) -> bool
+  case value
+  in nil then true # ~ERROR V0108
+  in _ then false
+  end
 end
-```
 
-```rust
-pub fn nothing() -> Option<i32> {
-    nil
-}
+pub def nothing() -> Option<i32>
+  nil # ~ERROR V0108
+end
 ```
 
 ### Collections and structs
@@ -975,3 +976,4 @@ These codes are provisional ([#43](https://github.com/marcelocg/vai/issues/43)).
 | `V0105` | `:ident` in expression or pattern position |
 | `V0106` | A single-quoted string |
 | `V0107` | A Ruby hash literal |
+| `V0108` | `nil` in expression or pattern position |
