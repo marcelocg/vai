@@ -65,6 +65,8 @@ pub fn clamped(n: i32) -> i32 {
 
 Scopes are Rust's. Types play no part.
 
+Open: whether a body can rebind its own parameters and loop names, `mut x = e` and `x: T = e` when `x` is already bound, compound assignment (`x += e`), and `=` inside an expression ([#56](https://github.com/marcelocg/vai/issues/56)).
+
 ### Mutation
 
 <!-- corpus: 03-bindings/mutation -->
@@ -170,29 +172,6 @@ pub fn width(text: &str) -> usize {
 }
 ```
 
-A parameter or loop Binding is in the same scope as the body it belongs to, so the body can rebind it:
-
-<!-- corpus: 03-bindings/rebinding-parameters -->
-```vai
-pub def print_all(prefix: &str, names: &[&str])
-  prefix = prefix.trim()
-  for name in names
-    name = name.trim()
-    println("#{prefix} #{name}")
-  end
-end
-```
-
-```rust
-pub fn print_all(prefix: &str, names: &[&str]) {
-    let prefix = prefix.trim();
-    for name in names {
-        let name = name.trim();
-        println!("{prefix} {name}");
-    }
-}
-```
-
 ### Immutable Bindings from an outer scope
 
 In Rust, `let total = total + x` inside a loop would shadow `total` and leave the outer one at 0. vai rejects the assignment instead. Declare the outer Binding `mut`.
@@ -241,8 +220,6 @@ pub fn label(n: i32) -> &'static str {
     text
 }
 ```
-
-Open: `mut x = e` and `x: T = e` when `x` is already bound, compound assignment (`x += e`), and `=` inside an expression ([#56](https://github.com/marcelocg/vai/issues/56)).
 
 ## `mut` on parameters and patterns
 
@@ -371,7 +348,7 @@ pub def fibonacci(n: u32) -> u64
 end
 ```
 
-One `=` can't mutate some names and declare others (`V0302`). Below, `a` is a `mut` Binding and `b` isn't bound:
+One `=` can't mutate some names and declare or rebind others (`V0302`). Below, `a` is a `mut` Binding in both functions. `b` isn't bound in the first and is immutable in the second:
 
 <!-- corpus: 03-bindings/destructuring-mixed -->
 ```vai
@@ -382,6 +359,12 @@ pub def last_sum(pairs: &[(i32, i32)]) -> i32
     a = a + b
   end
   a
+end
+
+pub def swapped_difference(pair: (i32, i32)) -> i32
+  mut a, b = pair
+  a, b = b, a # ~ERROR V0302
+  a - b
 end
 ```
 
@@ -408,13 +391,13 @@ Open: one `=` that declares some names and rebinds others, fields and elements a
 
 | Sugar | Blame span |
 |---|---|
-| Multiple assignment | the names or values that form the tuple |
+| Multiple assignment | the names on the left |
 
 <!-- corpus: 03-bindings/multiple-assignment-blame -->
 ```vai
 pub def span(xs: &[usize]) -> usize
-  first, last = xs # ~ERROR E0308
-    .len()
+  first, # ~ERROR E0308
+    last = xs.len()
   last - first
 end
 ```
@@ -431,4 +414,4 @@ pub fn span(xs: &[usize]) -> usize {
 | Code | Error |
 |---|---|
 | `V0301` | Assignment to an immutable Binding from an outer scope |
-| `V0302` | One destructuring `=` mutates some names and declares others |
+| `V0302` | One destructuring `=` mutates some names and declares or rebinds others |
