@@ -1,6 +1,6 @@
 # 04. References
 
-References and borrowing are Rust's. For lifetimes, vai adds the `from` clause and the Implicit lifetime, and keeps Rust's `'a` syntax for everything else.
+References and borrowing are Rust's. For lifetimes, vai adds the `from` clause and the Implicit lifetime, and keeps Rust's `'a` syntax for everything else. Lifetimes appear only in signatures and type definitions, never in function bodies.
 
 Receiver modes, which say how a method borrows `self`, are covered in chapter 02.
 
@@ -41,7 +41,7 @@ pub fn final_total() -> u32 {
 }
 ```
 
-Nothing is borrowed automatically, except the receiver of a method call, as in Rust:
+vai never adds a borrow. An argument is passed as written:
 
 <!-- corpus: 04-references/no-automatic-borrow -->
 ```vai
@@ -664,7 +664,7 @@ pub fn indices(text: &str) -> impl Iterator<Item = usize> + use<> {
 
 ### Generic associated types
 
-Rust requires a `where Self: 'a` bound on a generic associated type. Lowering adds it.
+Rust requires a `where Self: 'a` bound on generic associated types like this one. Lowering adds it.
 
 <!-- corpus: 04-references/generic-associated-types -->
 ```vai
@@ -685,7 +685,7 @@ pub trait View {
 }
 ```
 
-**Blame span:** the `type` declaration. When a use of the type doesn't meet the bound, rustc reports the use:
+**Blame span:** the `type` declaration. The bound itself is always valid, so no case pins this. When a use of the type doesn't meet the bound, rustc reports the use:
 
 <!-- corpus: 04-references/generic-associated-type-blame -->
 ```vai
@@ -714,7 +714,7 @@ pub struct Cached<V: View> {
 }
 ```
 
-Open: the bound in impls, and how a method names its receiver's lifetime ([#59](https://github.com/marcelocg/vai/issues/59)).
+Open: whether the bound is also added where Rust doesn't require it, the bound in impls, and how a method names its receiver's lifetime ([#59](https://github.com/marcelocg/vai/issues/59)).
 
 ## vai error codes
 
