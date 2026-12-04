@@ -1,0 +1,7 @@
+pub def total(scores: &[u32]) -> u32
+  scores.iter().sum()
+end
+
+pub def final_total(scores: Vec<u32>) -> u32
+  total(scores) # ~ERROR E0308
+end

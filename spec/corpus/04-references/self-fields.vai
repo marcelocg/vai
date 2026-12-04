@@ -1,0 +1,19 @@
+pub struct Playlist
+  title: String
+  songs: Vec<String>
+end
+
+impl Playlist
+  pub def mut add(song: String)
+    @songs.push(song)
+    self.announce()
+  end
+
+  pub def announce()
+    println("#{@title}: #{@songs.len()} songs")
+  end
+
+  pub def mut title_mut() -> &mut String from self
+    &mut @title
+  end
+end

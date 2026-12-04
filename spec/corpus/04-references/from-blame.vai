@@ -1,0 +1,13 @@
+pub trait Choose
+  required def choose(left: &str, right: &str) -> &str from left
+end
+
+pub struct Chooser
+  pub count: u32
+end
+
+impl Choose for Chooser
+  def choose(_left: &str, right: &str) -> &str from right # ~ERROR
+    right
+  end
+end

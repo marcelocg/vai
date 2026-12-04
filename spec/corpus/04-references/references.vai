@@ -1,0 +1,13 @@
+pub def total(scores: &[u32]) -> u32
+  scores.iter().sum()
+end
+
+pub def double(score: &mut u32)
+  *score *= 2
+end
+
+pub def final_total() -> u32
+  mut scores = vec(70, 20)
+  double(&mut scores[0])
+  total(&scores)
+end

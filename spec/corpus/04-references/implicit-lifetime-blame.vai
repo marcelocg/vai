@@ -1,0 +1,15 @@
+pub struct Line
+  pub text: &str
+end
+
+pub struct Printer
+  pub width: usize
+end
+
+impl Iterator for Printer
+  type Item = Line # ~ERROR E0637
+
+  def mut next() -> Option<Self.Item>
+    None
+  end
+end

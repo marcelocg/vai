@@ -1,0 +1,14 @@
+pub struct Search<'a, 'b>
+  text: &'a str
+  pattern: &'b str
+end
+
+impl<'a, 'b> Search<'a, 'b>
+  pub def text() -> &'a str
+    @text
+  end
+
+  pub def pattern() -> &'b str
+    @pattern
+  end
+end

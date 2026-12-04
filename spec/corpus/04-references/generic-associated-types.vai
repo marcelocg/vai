@@ -1,0 +1,5 @@
+pub trait View
+  type Output<'a>
+
+  required def self.view<'a>(source: &'a Self) -> Self.Output<'a>
+end

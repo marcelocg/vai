@@ -1,0 +1,5 @@
+pub def first_after_push(mut scores: Vec<u32>) -> u32
+  first = &scores[0]
+  scores.push(10) # ~ERROR E0502
+  *first
+end
