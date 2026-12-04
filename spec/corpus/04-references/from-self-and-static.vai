@@ -1,0 +1,17 @@
+pub struct User
+  name: String
+end
+
+impl User
+  pub def name() -> &str from self
+    &@name
+  end
+
+  pub def without_name(text: &str) -> &str from text
+    text.strip_prefix(@name.as_str()).unwrap_or(text)
+  end
+
+  pub def role() -> &str from static
+    "user"
+  end
+end

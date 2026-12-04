@@ -1,0 +1,9 @@
+pub struct Counter
+  pub count: u32
+end
+
+impl Counter
+  pub def self.starting() -> u32
+    @count # ~ERROR E0424
+  end
+end

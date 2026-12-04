@@ -1,0 +1,9 @@
+pub trait View
+  type Output<'a>
+
+  required def self.view<'a>(source: &'a Self) -> Self.Output<'a>
+end
+
+pub struct Cached<V: View>
+  pub output: V.Output<'static> # ~ERROR E0310
+end

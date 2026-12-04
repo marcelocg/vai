@@ -1,0 +1,10 @@
+pub struct Selection<T>
+  pub item: &T
+  pub label: &str
+end
+
+pub enum Edit
+  Insert { at: usize, text: &str }
+  Remove(&str)
+  Clear
+end
