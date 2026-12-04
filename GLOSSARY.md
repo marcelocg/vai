@@ -126,3 +126,7 @@ _Avoid_: template string, format string (that is the Rust-side concept)
 **Heredoc**:
 A multi-line string literal opened by `<<~TAG` and closed by `TAG`, with common indentation removed.
 _Avoid_: block string, multiline literal
+
+**Rust escape**:
+A `rust { … }` region of vai source whose contents are Rust, copied into Generated Rust unchanged, as an expression or as items.
+_Avoid_: raw block, inline Rust, unsafe block
