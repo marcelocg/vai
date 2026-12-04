@@ -1,3 +1,14 @@
+pub struct Range<T>
+  pub low: T
+  pub high: T
+end
+
+impl<T: Ord> Range<T>
+  pub def contains(value: &T) -> bool
+    *value >= @low && *value <= @high
+  end
+end
+
 pub def smallest<T: Ord>(a: T, b: T) -> T
   if a < b
     a
