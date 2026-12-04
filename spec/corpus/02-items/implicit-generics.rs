@@ -8,6 +8,12 @@ pub struct Wrapper<T> {
     pub inner: T,
 }
 
+impl<T> Wrapper<T> {
+    pub fn into_inner(self) -> T {
+        self.inner
+    }
+}
+
 impl<T> Describe for Wrapper<T>
 where
     T: Debug + Clone,
@@ -26,4 +32,8 @@ where
     } else {
         b
     }
+}
+
+pub fn boxed<T1>(value: T1) -> Box<T1> {
+    Box::new(value)
 }

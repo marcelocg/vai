@@ -392,7 +392,7 @@ impl<'a> Parser<'a> {
 }
 ```
 
-**Blame span:** the `from` clause. When the body returns a reference that `from` doesn't name, rustc reports the returned expression:
+**Blame span:** the `from` clause. No case pins it yet. The most common mistake, returning a reference that `from` doesn't name, is reported on the returned expression instead:
 
 <!-- corpus: 02-items/borrow-source-missing -->
 ```vai
@@ -415,7 +415,7 @@ pub fn longest<'a>(x: &'a str, y: &str) -> &'a str {
 }
 ```
 
-Whether `from` can be left out where Rust's elision already picks the source is undecided ([#42](https://github.com/marcelocg/vai/issues/42)).
+ADR 0002 makes `from` mandatory on every function that returns a borrowing value, but later decisions leave it out where Rust's elision already picks the source. Which one holds is undecided ([#42](https://github.com/marcelocg/vai/issues/42)).
 
 ## Traits and impls
 
@@ -561,7 +561,7 @@ Associated consts have no vai spelling yet ([#45](https://github.com/marcelocg/v
 
 ### `impl Trait` and `dyn Trait`
 
-Both are written as in Rust. A trait name alone is never a type.
+Both are written as in Rust. They are required, because vai can't tell a bare trait name from a type.
 
 <!-- corpus: 02-items/impl-and-dyn-types -->
 ```vai
@@ -617,7 +617,7 @@ pub fn no_bytes() -> Vec<u8> {
 
 ### Implicit generic parameters
 
-In a function signature or an `impl` header, an undeclared single capital letter, optionally followed by digits, is an Implicit generic parameter. Its bounds go in `where`, joined with `+` as in Rust.
+In a function signature or an `impl` header, an undeclared single capital letter, optionally followed by digits, is an Implicit generic parameter. Its bounds go in `where`, joined with `+` as in Rust. Methods use the parameters of their `impl` header without declaring them again.
 
 <!-- corpus: 02-items/implicit-generics -->
 ```vai
@@ -629,6 +629,12 @@ end
 
 pub struct Wrapper<T>
   pub inner: T
+end
+
+impl Wrapper<T>
+  pub def own into_inner() -> T
+    @inner
+  end
 end
 
 impl Describe for Wrapper<T> where T: Debug + Clone
@@ -644,6 +650,10 @@ pub def largest(a: T, b: T) -> T where T: Ord
     b
   end
 end
+
+pub def boxed(value: T1) -> Box<T1>
+  Box.new(value)
+end
 ```
 
 ```rust
@@ -655,6 +665,12 @@ pub trait Describe {
 
 pub struct Wrapper<T> {
     pub inner: T,
+}
+
+impl<T> Wrapper<T> {
+    pub fn into_inner(self) -> T {
+        self.inner
+    }
 }
 
 impl<T> Describe for Wrapper<T>
@@ -675,6 +691,10 @@ where
     } else {
         b
     }
+}
+
+pub fn boxed<T1>(value: T1) -> Box<T1> {
+    Box::new(value)
 }
 ```
 
@@ -712,10 +732,21 @@ where
 
 ### Explicit generic parameters
 
-Functions can also declare their parameters, with bounds written inline. Const parameters are declared this way.
+Functions and `impl` headers can also declare their parameters, with bounds written inline. Const parameters are declared this way.
 
 <!-- corpus: 02-items/explicit-generics -->
 ```vai
+pub struct Range<T>
+  pub low: T
+  pub high: T
+end
+
+impl<T: Ord> Range<T>
+  pub def contains(value: &T) -> bool
+    *value >= @low && *value <= @high
+  end
+end
+
 pub def smallest<T: Ord>(a: T, b: T) -> T
   if a < b
     a
@@ -730,6 +761,17 @@ end
 ```
 
 ```rust
+pub struct Range<T> {
+    pub low: T,
+    pub high: T,
+}
+
+impl<T: Ord> Range<T> {
+    pub fn contains(&self, value: &T) -> bool {
+        *value >= self.low && *value <= self.high
+    }
+}
+
 pub fn smallest<T: Ord>(a: T, b: T) -> T {
     if a < b {
         a
@@ -747,7 +789,7 @@ A real type named `T` needs `::T` or an explicit declaration. How `::T` lowers, 
 
 ### Generic arguments
 
-Generic arguments are written `<…>` everywhere, including in expressions. vai has no turbofish: Lowering adds the `::` that Rust needs.
+Generic arguments are written `<…>` everywhere, including in expressions. vai has no turbofish: Lowering adds the `::` that Rust needs. `>>` closes two lists, as in Rust.
 
 <!-- corpus: 02-items/generic-arguments -->
 ```vai
@@ -782,7 +824,7 @@ In an expression, `name<…>` is a generic argument list when the brackets hold 
 
 One case is ambiguous: `(a < b, c > (d + 1))` reads as generic arguments. Parentheses around the first comparison fix it, as in `compare_next`:
 
-<!-- corpus: 02-items/comparisons -->
+<!-- corpus: 02-items/generic-arguments-vs-comparisons -->
 ```vai
 pub def compare(a: i32, b: i32, c: i32, d: i32) -> (bool, bool)
   (a < b, c > d)
@@ -901,6 +943,15 @@ pub fn record_hit() {
 }
 ```
 
+<!-- corpus: 02-items/thread-local-escape -->
+```vai
+rust { thread_local! { pub static DEPTH: std::cell::Cell<u32> = const { std::cell::Cell::new(0) }; } }
+```
+
+```rust
+thread_local! { pub static DEPTH: std::cell::Cell<u32> = const { std::cell::Cell::new(0) }; }
+```
+
 ## Attributes
 
 `@name(args)` on the line before an item, field or variant lowers to `#[name(args)]`. `@!name(args)` is an inner attribute and applies to the enclosing module. Attribute names are Dot paths. Arguments are copied verbatim as Rust tokens.
@@ -970,6 +1021,6 @@ The numbers are provisional until [#43](https://github.com/marcelocg/vai/issues/
 
 | Code | Error | Shared with |
 |---|---|---|
-| `V0201` | Assignment to a const or static | chapter 03 (immutable outer binding) |
+| `V0201` | Assignment to a static | chapter 03 (immutable outer binding) |
 | `V0202` | `static mut` in vai source | |
 | `V0203` | Declaration in the wrong Case class | chapter 01 |
