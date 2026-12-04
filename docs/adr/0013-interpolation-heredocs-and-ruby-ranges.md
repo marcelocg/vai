@@ -18,7 +18,7 @@ Lowering is syntactic (ADR 0006), so a literal's Rust type must follow from its 
   - numbers with suffixes;
   - arrays, `[x; n]`, tuples, `vec(…)`, struct literals.
 
-  There is no `&str`→`String` sugar, no `nil` and no hash literals.
+  There is no `&str`→`String` sugar, no `nil` and no hash literals. Writing `nil` as an expression or pattern is a vai error that points to `None` (added 2026-12-04).
 - **Ranges use Ruby's meaning:**
   - `a..b` → `a..=b`;
   - `a...b` → `a..b`;
