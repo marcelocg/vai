@@ -1,0 +1,13 @@
+pub trait Label
+  required def label() -> &str from static
+end
+
+pub struct User
+  pub name: String
+end
+
+impl Label for User
+  def label() -> &str from self # ~ERROR
+    &@name
+  end
+end

@@ -1,5 +1,5 @@
 static LIMIT: u32 = 10
 
 pub def raise_limit()
-  LIMIT = 20 # ~ERROR V0201
+  LIMIT = 20 # ~ERROR V0301
 end
