@@ -685,12 +685,12 @@ pub trait View {
 }
 ```
 
-**Blame span:** the `type` declaration. The bound itself is always valid, so no case pins this. When a use of the type doesn't meet the bound, rustc reports the use:
+**Blame span:** the `type` declaration. When a use of the type doesn't meet the bound, rustc reports the use and adds a note that points at the bound:
 
 <!-- corpus: 04-references/generic-associated-type-blame -->
 ```vai
 pub trait View
-  type Output<'a>
+  type Output<'a> # ~NOTE
 
   required def self.view<'a>(source: &'a Self) -> Self.Output<'a>
 end
