@@ -4,3 +4,8 @@ pub def check(a: i32, b: i32, flags: u8, ok: bool) -> bool
   wide = sum as i64
   !ok || wide > 10 && bits != 0 && -a <= b
 end
+
+pub def second(xs: &[i32], text: &str) -> Result<i32, std.num.ParseIntError>
+  first: i32 = text.parse()?
+  Ok(first + xs[1])
+end

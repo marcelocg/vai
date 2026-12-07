@@ -3,5 +3,9 @@ pub def squared(n: i32) -> i32
     wide = x as i64
     wide * wide
   end
-  square(n) as i32
+  report = do
+    println("squaring #{n}")
+    n
+  end
+  square(report()) as i32
 end

@@ -6,7 +6,7 @@ pub def add(n: i32, m: i32) -> i32
   n + m
 end
 
-pub def bad(n: i32) -> i32
+pub def not_a_call(n: i32) -> i32
   a = n |> double # ~ERROR V0601
   b = n |> .pow(2) # ~ERROR V0601
   c = n |> |x| x + 1 # ~ERROR V0601
