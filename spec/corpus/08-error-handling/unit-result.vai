@@ -1,0 +1,23 @@
+use std.io.Write
+
+pub def save(out: &mut Vec<u8>, lines: &[&str]) -> std.io.Result<()>
+  for line in lines
+    if line.empty?()
+      return
+    end
+    out.write_all(line.as_bytes())?
+  end
+  out.flush()?
+end
+
+pub def check(n: i32) -> Result<(), String>
+  if n < 0
+    return Err("negative".to_string())
+  end
+  println("#{n}")
+end
+
+pub def finish(out: &mut Vec<u8>) -> std.io.Result<()>
+  out.write_all(b"done")?
+  return out.flush()
+end

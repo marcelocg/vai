@@ -1,0 +1,8 @@
+pub def parse_pair(text: &str) -> Result<(i32, i32), std.num.ParseIntError>
+  left, right = text.split_once(',').unwrap_or((text, "0"))
+  Ok((left.trim().parse()?, right.trim().parse()?))
+end
+
+pub def first_line_empty(text: &str) -> Option<bool>
+  Some(text.lines().next()?.trim().empty?())
+end

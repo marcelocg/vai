@@ -1,0 +1,7 @@
+pub enum Result<T>
+  Done(T)
+end
+
+pub def run() -> Result<()> # ~ERROR E0308
+  println("running")
+end

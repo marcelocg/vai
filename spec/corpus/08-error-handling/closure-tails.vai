@@ -1,0 +1,7 @@
+pub def doubled(xs: &[i32]) -> Vec<i32>
+  xs.iter().map do |x|
+    println("doubling #{x}")
+    x * 2
+  end
+  .collect()
+end

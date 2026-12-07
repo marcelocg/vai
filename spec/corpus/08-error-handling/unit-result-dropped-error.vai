@@ -1,0 +1,6 @@
+use std.io.Write
+
+pub def save(out: &mut Vec<u8>) -> std.io.Result<()>
+  out.write_all(b"data")?
+  out.flush() # ~ERROR unused_must_use
+end
