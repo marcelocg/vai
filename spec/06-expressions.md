@@ -16,6 +16,11 @@ pub def check(a: i32, b: i32, flags: u8, ok: bool) -> bool
   wide = sum as i64
   !ok || wide > 10 && bits != 0 && -a <= b
 end
+
+pub def second(xs: &[i32], text: &str) -> Result<i32, std.num.ParseIntError>
+  first: i32 = text.parse()?
+  Ok(first + xs[1])
+end
 ```
 
 ```rust
@@ -24,6 +29,11 @@ pub fn check(a: i32, b: i32, flags: u8, ok: bool) -> bool {
     let bits = flags & 0b1010 | 1 << 2 ^ flags >> 1;
     let wide = sum as i64;
     !ok || wide > 10 && bits != 0 && -a <= b
+}
+
+pub fn second(xs: &[i32], text: &str) -> Result<i32, std::num::ParseIntError> {
+    let first: i32 = text.parse()?;
+    Ok(first + xs[1])
 }
 ```
 
@@ -171,7 +181,7 @@ pub fn finished() -> u32 {
 
 ## The Pipe
 
-A Pipe, `x |> callee(args)`, lowers to `callee(x, args)`: the value on the left becomes the call's first argument. A chain lowers to nested calls, with no temporaries, so drop order and temporary lifetimes are Rust's.
+A Pipe, `x |> callee(args)`, lowers to `callee(x, args)`: the value on the left becomes the call's first argument. Several Pipes in a row lower to nested calls, with no temporaries, so drop order and temporary lifetimes are Rust's.
 
 The value is passed as written. It is moved or copied, as in `f(x)`. To pass a borrow, write it on the left: `&x |> f()` lowers to `f(&x)`. Lowering never adds `&` or `&mut`.
 
@@ -330,7 +340,7 @@ pub fn show(name: &str) {
 
 ### Precedence
 
-`|>` binds looser than unary operators, `as`, calls, postfix `?` and arithmetic. It binds tighter than comparison, `&&`, `||`, ranges and `=`. It is left-associative.
+`|>` binds looser than unary operators, calls, postfix `?` and arithmetic. It binds tighter than comparison, `&&`, `||`, ranges and `=`. It is left-associative.
 
 <!-- corpus: 06-expressions/pipe-precedence -->
 ```vai
@@ -409,7 +419,7 @@ pub def add(n: i32, m: i32) -> i32
   n + m
 end
 
-pub def bad(n: i32) -> i32
+pub def not_a_call(n: i32) -> i32
   a = n |> double # ~ERROR V0601
   b = n |> .pow(2) # ~ERROR V0601
   c = n |> |x| x + 1 # ~ERROR V0601
@@ -434,13 +444,6 @@ pub def shout(name: &str) -> String
     |> String.from()
     |> loud()
 end
-
-pub def letters(words: &[&str]) -> usize
-  words
-    .iter()
-    .map(|w| w.len())
-    .sum()
-end
 ```
 
 ```rust
@@ -451,13 +454,9 @@ pub fn loud(text: String) -> String {
 pub fn shout(name: &str) -> String {
     loud(String::from(name))
 }
-
-pub fn letters(words: &[&str]) -> usize {
-    words.iter().map(|w| w.len()).sum()
-}
 ```
 
-**Blame span:** the whole Pipe, from the value to the end of the call. Here the call returns a `String` where a `usize` is expected:
+**Blame span:** the whole Pipe, from the value to the end of the call, also when the callee is a Known macro. Here the call returns a `String` where a `usize` is expected:
 
 <!-- corpus: 06-expressions/pipe-blame -->
 ```vai
@@ -517,7 +516,7 @@ pub fn answer() -> i32 {
 
 A Block is written `do |x| … end`, or `do … end` with no parameters. Its body lowers to a closure body in braces.
 
-Written after a call, a Block is the call's last argument. The `()` before `do` may be left out when the call has no other arguments.
+Written after a call, a Block is the call's last argument. When the call has no other arguments, the `()` before `do` is optional.
 
 <!-- corpus: 06-expressions/trailing-blocks -->
 ```vai
@@ -583,7 +582,11 @@ pub def squared(n: i32) -> i32
     wide = x as i64
     wide * wide
   end
-  square(n) as i32
+  report = do
+    println("squaring #{n}")
+    n
+  end
+  square(report()) as i32
 end
 ```
 
@@ -593,9 +596,15 @@ pub fn squared(n: i32) -> i32 {
         let wide = x as i64;
         wide * wide
     };
-    square(n) as i32
+    let report = || {
+        println!("squaring {n}");
+        n
+    };
+    square(report()) as i32
 }
 ```
+
+A Block that isn't passed to a call adds nothing but the braces of the closure body, so rustc's errors point at code the author wrote.
 
 An Inline closure with a return type is `V0602`:
 
@@ -796,7 +805,7 @@ pub fn print_until_negative(xs: &[i32]) {
 
 ## Interpolated strings
 
-An Interpolated string is an expression whose type is `String` (chapter 01). A placeholder holds any expression, including a Pipe or a closure call. Each such expression becomes a positional argument of `format!`.
+An Interpolated string is an expression whose type is `String` (chapter 01). A placeholder holds any expression, including a Pipe or a closure call. Outside a Known macro that takes a format string, each such expression becomes a positional argument of `format!`.
 
 <!-- corpus: 06-expressions/interpolation-expressions -->
 ```vai

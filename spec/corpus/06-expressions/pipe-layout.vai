@@ -7,10 +7,3 @@ pub def shout(name: &str) -> String
     |> String.from()
     |> loud()
 end
-
-pub def letters(words: &[&str]) -> usize
-  words
-    .iter()
-    .map(|w| w.len())
-    .sum()
-end
