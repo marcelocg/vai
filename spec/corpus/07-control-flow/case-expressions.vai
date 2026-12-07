@@ -1,0 +1,8 @@
+pub def score(grade: char) -> u32
+  points = case grade
+  in 'A' then 4
+  in 'B' then 3
+  in _ then 0
+  end
+  points * 10
+end

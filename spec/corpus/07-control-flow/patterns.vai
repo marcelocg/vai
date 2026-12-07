@@ -1,0 +1,49 @@
+use std.cmp.Ordering
+
+pub enum Shape
+  Circle(f64)
+  Rect { width: f64, height: f64 }
+end
+
+pub struct Point
+  pub x: i32
+  pub y: i32
+end
+
+pub def area(shape: &Shape) -> f64
+  case shape
+  in Shape.Circle(r) then 3.0 * r * r
+  in Shape.Rect { width, height } then width * height
+  end
+end
+
+pub def on_axis?(p: &Point) -> bool
+  case p
+  in Point { x: 0, .. } | Point { y: 0, .. } then true
+  in _ then false
+  end
+end
+
+pub def sum_first_two(xs: &[i32]) -> i32
+  case xs
+  in [a, b, ..] then a + b
+  in [a] then *a
+  in [] then 0
+  end
+end
+
+pub def quadrant(pair: (i32, i32)) -> u8
+  case pair
+  in (0, _) | (_, 0) then 0
+  in (1.., 1..) then 1
+  in _ then 2
+  end
+end
+
+pub def word(order: Ordering) -> &str from static
+  case order
+  in Ordering.Less then "less"
+  in Ordering.Equal then "equal"
+  in Ordering.Greater then "greater"
+  end
+end

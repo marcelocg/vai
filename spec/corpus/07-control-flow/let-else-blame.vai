@@ -1,0 +1,6 @@
+pub def port(value: Option<u16>) -> u16
+  Some(port) = value else # ~ERROR E0308
+    println("no port")
+  end
+  port
+end

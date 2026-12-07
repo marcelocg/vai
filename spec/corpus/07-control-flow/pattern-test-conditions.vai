@@ -1,0 +1,17 @@
+pub def pick(value: Option<i32>, fallback: Result<i32, String>) -> i32
+  if value in Some(x) && x > 3
+    x
+  elsif fallback in Ok(y)
+    y
+  else
+    0
+  end
+end
+
+pub def drain(mut stack: Vec<i32>) -> i32
+  mut total = 0
+  while stack.pop() in Some(top)
+    total = total + top
+  end
+  total
+end

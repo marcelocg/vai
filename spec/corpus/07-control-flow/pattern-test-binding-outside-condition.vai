@@ -1,0 +1,3 @@
+pub def found?(value: Option<i32>) -> bool
+  value in Some(x) # ~ERROR V0701
+end

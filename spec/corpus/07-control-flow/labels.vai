@@ -1,0 +1,15 @@
+pub def find(grid: &[Vec<i32>], target: i32) -> Option<(usize, usize)>
+  mut found = None
+  'rows: for (i, row) in grid.iter().enumerate()
+    for (j, cell) in row.iter().enumerate()
+      if *cell < 0
+        continue 'rows
+      end
+      if *cell == target
+        found = Some((i, j))
+        break 'rows
+      end
+    end
+  end
+  found
+end

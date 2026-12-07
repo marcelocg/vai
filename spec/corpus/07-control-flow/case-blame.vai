@@ -1,0 +1,6 @@
+pub def bucket(n: i32) -> u32
+  case n # ~ERROR E0004
+  in 0 then 0
+  in 1.. then 1
+  end
+end
