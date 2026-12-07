@@ -1,0 +1,13 @@
+pub def label(n: u32) -> String
+  case n
+  in 0..9 => digit then "digit #{digit}"
+  in _ then n.to_string()
+  end
+end
+
+pub def small(value: Option<u32>) -> u32
+  case value
+  in Some(1...10 => n) then n
+  in _ then 0
+  end
+end

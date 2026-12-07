@@ -1,0 +1,6 @@
+pub def keep(value: Option<String>) -> usize
+  case value
+  in Some(text) => whole then text.len() + whole.map_or(0, |w| w.len()) # ~ERROR E0382
+  in None then 0
+  end
+end

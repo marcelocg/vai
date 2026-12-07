@@ -1,0 +1,7 @@
+pub def total_twice(xs: Vec<i32>) -> i32
+  mut total = 0
+  for x in xs
+    total = total + x
+  end
+  total + xs.len() as i32 # ~ERROR E0382
+end

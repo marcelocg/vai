@@ -1,0 +1,7 @@
+pub def first(n: i32) -> i32
+  if n in Some(x) # ~ERROR E0308
+    x
+  else
+    0
+  end
+end

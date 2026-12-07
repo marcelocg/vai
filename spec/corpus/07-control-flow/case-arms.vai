@@ -1,0 +1,10 @@
+pub def describe(n: i32) -> String
+  case n
+  in 0 then "zero".to_string()
+  in 1 | 2 | 3 then "small".to_string()
+  in x if x < 0
+    magnitude = -x
+    "minus #{magnitude}"
+  in _ then "large".to_string()
+  end
+end

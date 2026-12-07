@@ -1,0 +1,10 @@
+pub def count_positive(xs: &[i32]) -> usize
+  mut count = 0
+  for x in xs
+    if *x <= 0
+      next # ~ERROR E0425
+    end
+    count = count + 1
+  end
+  count
+end

@@ -1,0 +1,7 @@
+pub def digit?(n: u32) -> bool
+  n in 0..9
+end
+
+pub def empty_or_none?(value: Option<&str>) -> bool
+  value in None | Some("")
+end
