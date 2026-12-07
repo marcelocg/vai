@@ -1,0 +1,3 @@
+pub def area(width: u32, height: u32)
+  width * height # ~WARN unused_must_use
+end

@@ -1,0 +1,14 @@
+pub def area(width: u32, height: u32) -> u32
+  width * height
+end
+
+pub def log_area(width: u32, height: u32)
+  println("#{width * height}")
+end
+
+pub def first_or_zero(xs: &[i32]) -> i32
+  if xs.empty?()
+    return 0
+  end
+  xs[0]
+end

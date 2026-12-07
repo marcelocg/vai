@@ -1,0 +1,33 @@
+pub struct User
+  pub id: u32
+  pub name: String
+  pub nickname: String?
+end
+
+pub def find(users: &[User], id: u32) -> &User?
+  users.iter().find(|u| u.id == id)
+end
+
+pub def cached?(cache: &(User?)) -> bool
+  cache.some?()
+end
+
+pub def names(users: &[User]) -> Vec<String>?
+  if users.empty?()
+    None
+  else
+    Some(users.iter().map(|u| u.name.clone()).collect())
+  end
+end
+
+pub def nicknames(users: &[User]) -> Vec<&String?>
+  users.iter().map(|u| u.nickname.as_ref()).collect()
+end
+
+pub def parsed(text: &str) -> i32??
+  Some(text.parse().ok())
+end
+
+pub def same(value: Option<i32>) -> i32?
+  value
+end
