@@ -10,6 +10,10 @@ pub def earlier?(a: i64, b: i64) -> bool
   a.cmp(&b) == Ordering.Less
 end
 
+pub def blank() -> String
+  Default.default()
+end
+
 pub def letter() -> Option<char>
   char.from_u32(65)
 end

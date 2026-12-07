@@ -16,7 +16,7 @@ vai has one `.` for paths, fields and methods. Rust's `::` is not needed in norm
 | 6 | any other snake name | a module or crate | `::` |
 | 7 | the result of a call `(…)` or an index `[…]` | a value | `.` |
 
-Once a Dot path reaches a value, every later `.` is a field or a method:
+After a value, every later `.` is a field or a method:
 
 <!-- corpus: 05-paths-and-modules/values -->
 ```vai
@@ -64,7 +64,7 @@ pub fn readings(point: &Point, names: &[String]) -> (i32, usize, usize, i32) {
 }
 ```
 
-Types, primitive types and modules lower to Rust paths:
+Types, traits, primitive types and modules lower to Rust paths:
 
 <!-- corpus: 05-paths-and-modules/types-and-modules -->
 ```vai
@@ -78,6 +78,10 @@ end
 
 pub def earlier?(a: i64, b: i64) -> bool
   a.cmp(&b) == Ordering.Less
+end
+
+pub def blank() -> String
+  Default.default()
 end
 
 pub def letter() -> Option<char>
@@ -104,6 +108,10 @@ pub fn stock() -> std::collections::HashMap<String, u32> {
 
 pub fn is_earlier(a: i64, b: i64) -> bool {
     a.cmp(&b) == Ordering::Less
+}
+
+pub fn blank() -> String {
+    Default::default()
 }
 
 pub fn letter() -> Option<char> {
@@ -184,13 +192,13 @@ pub fn settings() -> config::Settings {
 }
 ```
 
-Since Case classes decide how a Dot path is read, Rust's naming conventions carry meaning in vai. Declaring a name in the wrong Case class is an error (chapter 01).
+Since Case classes decide how a Dot path is read, declaring a name in the wrong Case class is an error (chapter 01).
 
-Open: how the segments after the first are read, as in `Ordering.Less.reverse()` ([#64](https://github.com/marcelocg/vai/issues/64)).
+Open: how the segments after the first are read, as in `Ordering.Less.reverse()` ([#64](https://github.com/marcelocg/vai/issues/64)). The cases in this chapter continue a path through every segment until a call, an index or `?`, so `super.LIMIT` lowers to `super::LIMIT`.
 
 ### The `::` escape
 
-Rust's `::` is still accepted. It is needed when the rules give the wrong reading: a local that shadows a module, or a Rust name outside its Case class.
+Rust's `::` is still accepted. It is needed when the rules give the wrong reading: a local that shadows a module, or a Rust name outside its Case class. The diagnostic for a wrong reading suggests `::` (chapter 12).
 
 <!-- corpus: 05-paths-and-modules/shadowed-module -->
 ```vai
@@ -213,7 +221,7 @@ pub fn load(fs: &Path) -> io::Result<String> {
 }
 ```
 
-**Blame span:** the Dot path. Here the local `fs` hides the module, so `fs.read_to_string` is a method call on a `&Path`:
+**Blame span:** the Dot path. Here the local `fs` hides the module, so `fs.read_to_string` is a method call on a `&Path`. In `std.mem.clear`, the path is read correctly but names no function:
 
 <!-- corpus: 05-paths-and-modules/dot-path-blame -->
 ```vai
@@ -223,6 +231,10 @@ use std.path.Path
 
 pub def load(fs: &Path) -> io.Result<String>
   fs.read_to_string(fs) # ~ERROR E0599
+end
+
+pub def empty(a: &mut Vec<u8>)
+  std.mem.clear(a) # ~ERROR E0425
 end
 
 pub def size(path: &Path) -> io.Result<u64>
@@ -239,19 +251,19 @@ pub fn load(fs: &Path) -> io::Result<String> {
     fs.read_to_string(fs)
 }
 
+pub fn empty(a: &mut Vec<u8>) {
+    std::mem::clear(a);
+}
+
 pub fn size(path: &Path) -> io::Result<u64> {
     Ok(fs::metadata(path)?.len())
 }
 ```
 
-`HTTP` is a type declared in a Rust escape, but its letters make it SCREAMING, so `HTTP.Post` reads as a field of a const:
+`HTTP` is a type declared in a Rust escape, but its letters make it SCREAMING, so `HTTP.Post` reads as a field of a const. Chapter 01 shows the fix, `HTTP::Post`.
 
 <!-- corpus: 05-paths-and-modules/unconventional-names -->
 ```vai
-pub def get() -> HTTP
-  HTTP::Get
-end
-
 pub def post() -> HTTP
   HTTP.Post # ~ERROR E0423
 end
@@ -265,10 +277,6 @@ pub enum HTTP {
 ```
 
 ```rust
-pub fn get() -> HTTP {
-    HTTP::Get
-}
-
 pub fn post() -> HTTP {
     HTTP.Post
 }
@@ -281,7 +289,7 @@ pub enum HTTP {
 
 ### Keywords after `.`
 
-After `.`, any word is a name, never a keyword: `range.end`, `u32.from(…)`. A name that is a Rust keyword lowers to a raw identifier, both where it is declared and after `.`.
+After `.`, any word is a name, never a keyword: `range.end`, `u32.from(…)`. A name that is a Rust keyword lowers to a raw identifier (chapter 01), both where it is declared and after `.`. This case assumes `match` is not a vai keyword ([#50](https://github.com/marcelocg/vai/issues/50)).
 
 <!-- corpus: 05-paths-and-modules/keywords-after-dot -->
 ```vai
@@ -308,7 +316,7 @@ pub fn score(game: &Game, range: Range<u32>) -> u32 {
 }
 ```
 
-A vai keyword used as a name anywhere else is written `r#end` (chapter 01).
+A vai keyword used as a name anywhere else is written `r#end` (chapter 01). Rust has no raw form of `self`, `super`, `crate` and `Self`, so those can't be names ([#50](https://github.com/marcelocg/vai/issues/50)).
 
 ## `use`
 
@@ -491,7 +499,7 @@ pub fn peek() -> u32 {
 
 ## Modules
 
-An inline module is written `mod name … end`.
+An inline module is written `mod name … end`. Attributes go before it like before any item, and inner attributes `@!name(args)` go inside it (chapter 01).
 
 <!-- corpus: 05-paths-and-modules/inline-modules -->
 ```vai
@@ -524,7 +532,7 @@ pub mod geometry {
 
 A file `foo.vai` is the module `foo`, found from the directory tree with no `mod foo` declaration. A directory `foo/` holds the modules inside `foo`, and a sibling `foo.vai` is the body of `foo`. Lowering never writes the `mod` lines. Module glue adds them (chapter 11).
 
-The case below shows the Staged package. Where Module glue puts its `mod` lines, and how a file module is made `pub`, is undecided ([#65](https://github.com/marcelocg/vai/issues/65)). This case assumes private modules, declared first.
+The case below shows the Staged package. Where Module glue puts its `mod` lines, and how a file module is made `pub`, is undecided ([#65](https://github.com/marcelocg/vai/issues/65)). This case assumes the `mod` lines are private and come first. How a multi-file case is shown inline is also provisional ([#66](https://github.com/marcelocg/vai/issues/66)).
 
 <!-- corpus: 05-paths-and-modules/file-modules -->
 `src/lib.vai`:
