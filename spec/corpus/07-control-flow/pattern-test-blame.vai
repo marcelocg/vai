@@ -1,5 +1,5 @@
 pub def first(n: i32) -> i32
-  if n in Some(x) # ~ERROR E0308
+  if n in x # ~WARN irrefutable_let_patterns
     x
   else
     0

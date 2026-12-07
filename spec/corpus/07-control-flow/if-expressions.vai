@@ -7,12 +7,3 @@ pub def sign(n: i32) -> &str from static
     "zero"
   end
 end
-
-pub def magnitude(n: i32) -> i32
-  size = if n < 0
-    -n
-  else
-    n
-  end
-  size
-end

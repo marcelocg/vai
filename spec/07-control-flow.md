@@ -2,7 +2,7 @@
 
 This chapter covers `if`, `case`, patterns, Pattern tests, let-else and loops. Each example is a Corpus case: vai source, then its Generated Rust. A case with only vai source fails in Lowering. If an example and its file in `spec/corpus/` disagree, the file wins.
 
-Every construct here opens with a keyword and closes with `end` (chapter 01). Tail values are covered in chapter 08.
+Each construct here ends with `end` (chapter 01). Tail values are covered in chapter 08.
 
 ## `if`
 
@@ -33,7 +33,7 @@ pub fn report(errors: u32, warnings: u32) {
 }
 ```
 
-An `if` is an expression. As a Tail value or on the right of `=`, the last expression of each branch is its value.
+As a Tail value, an `if` takes its value from the last expression of the branch that runs.
 
 <!-- corpus: 07-control-flow/if-expressions -->
 ```vai
@@ -46,15 +46,6 @@ pub def sign(n: i32) -> &str from static
     "zero"
   end
 end
-
-pub def magnitude(n: i32) -> i32
-  size = if n < 0
-    -n
-  else
-    n
-  end
-  size
-end
 ```
 
 ```rust
@@ -66,11 +57,6 @@ pub fn sign(n: i32) -> &'static str {
     } else {
         "zero"
     }
-}
-
-pub fn magnitude(n: i32) -> i32 {
-    let size = if n < 0 { -n } else { n };
-    size
 }
 ```
 
@@ -137,9 +123,9 @@ pub fn score(grade: char) -> u32 {
 
 > **For Ruby developers:** there is no `case … when`. Arms use `in`.
 
-**Blame span:** the `case` keyword. Here no arm covers negative numbers:
+rustc's errors point at code the author wrote. Here no arm covers negative numbers:
 
-<!-- corpus: 07-control-flow/case-blame -->
+<!-- corpus: 07-control-flow/non-exhaustive-case -->
 ```vai
 pub def bucket(n: i32) -> u32
   case n # ~ERROR E0004
@@ -158,7 +144,7 @@ pub fn bucket(n: i32) -> u32 {
 }
 ```
 
-Open: a `case` or `if` that isn't used as a value, and `then` after `if` ([#63](https://github.com/marcelocg/vai/issues/63)).
+Open: a `case` that isn't used as a value, an `if` on the right of `=`, and `then` after `if` ([#63](https://github.com/marcelocg/vai/issues/63)).
 
 ## Patterns
 
@@ -478,14 +464,12 @@ pub def found?(value: Option<i32>) -> bool
 end
 ```
 
-> **For Rust developers:** `for x in xs` is a loop, not a Pattern test.
-
-**Blame span:** the Pattern test. Here a number can't match `Some`:
+**Blame span:** the Pattern test. Here the pattern always matches, so rustc warns about the generated `if let`:
 
 <!-- corpus: 07-control-flow/pattern-test-blame -->
 ```vai
 pub def first(n: i32) -> i32
-  if n in Some(x) # ~ERROR E0308
+  if n in x # ~WARN irrefutable_let_patterns
     x
   else
     0
@@ -495,15 +479,17 @@ end
 
 ```rust
 pub fn first(n: i32) -> i32 {
-    if let Some(x) = n { x } else { 0 }
+    if let x = n { x } else { 0 }
 }
 ```
+
+> **For Rust developers:** `for x in xs` is a loop, not a Pattern test.
 
 Open: Pattern tests under `||`, `!` or parentheses in a condition, and how tightly `in` binds ([#63](https://github.com/marcelocg/vai/issues/63)).
 
 ## let-else
 
-`pattern = expr else … end` lowers to Rust's let-else. If the pattern doesn't match, the `else` body runs, and it must leave the block.
+`pattern = expr else … end` lowers to Rust's let-else. If the pattern doesn't match, the `else` body runs. It must not finish normally: it ends in `return`, `break`, `continue` or a panic.
 
 <!-- corpus: 07-control-flow/let-else -->
 ```vai
@@ -524,7 +510,7 @@ pub fn port(value: Option<u16>) -> u16 {
 }
 ```
 
-**Blame span:** from `else` to `end`. Here the `else` body doesn't leave the block:
+**Blame span:** from `else` to `end`. Here the `else` body finishes normally:
 
 <!-- corpus: 07-control-flow/let-else-blame -->
 ```vai
@@ -664,8 +650,6 @@ pub fn total_twice(xs: Vec<i32>) -> i32 {
 
 A label is written `'name:` before a loop. `break 'name` and `continue 'name` refer to it.
 
-Open: labelled blocks ([#63](https://github.com/marcelocg/vai/issues/63)).
-
 <!-- corpus: 07-control-flow/labels -->
 ```vai
 pub def find(grid: &[Vec<i32>], target: i32) -> Option<(usize, usize)>
@@ -702,6 +686,8 @@ pub fn find(grid: &[Vec<i32>], target: i32) -> Option<(usize, usize)> {
     found
 }
 ```
+
+Open: labelled blocks ([#63](https://github.com/marcelocg/vai/issues/63)).
 
 > **For Ruby developers:** there is no `next`. Write `continue`. A `next` is an ordinary name:
 
