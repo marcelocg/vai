@@ -1,0 +1,8 @@
+pub def consume(text: String) -> usize
+  text.len()
+end
+
+pub def twice(text: String) -> usize
+  first = text |> consume()
+  first + text.len() # ~ERROR E0382
+end

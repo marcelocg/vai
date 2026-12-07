@@ -1,0 +1,16 @@
+pub def loud(text: String) -> String
+  text.to_uppercase()
+end
+
+pub def shout(name: &str) -> String
+  name
+    |> String.from()
+    |> loud()
+end
+
+pub def letters(words: &[&str]) -> usize
+  words
+    .iter()
+    .map(|w| w.len())
+    .sum()
+end

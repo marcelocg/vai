@@ -1,0 +1,21 @@
+pub def labels(xs: &[i32]) -> Vec<String>
+  xs.iter().map do |x|
+    doubled = x * 2
+    "#{x} -> #{doubled}"
+  end
+  .collect()
+end
+
+pub def total(xs: &[i32]) -> i32
+  xs.iter().fold(0) do |acc, x|
+    sum = acc + x
+    sum
+  end
+end
+
+pub def evens(xs: &[i32]) -> Vec<i32>
+  xs.iter().copied().filter() do |x|
+    half = x / 2
+    half * 2 == *x
+  end.collect()
+end

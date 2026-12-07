@@ -1,0 +1,8 @@
+pub def total(xs: &[i32]) -> i32
+  xs.iter().sum()
+end
+
+pub def summary(xs: &[i32]) -> String
+  largest = || xs.iter().max().copied().unwrap_or(0)
+  "total #{xs |> total()}, largest #{largest()}"
+end

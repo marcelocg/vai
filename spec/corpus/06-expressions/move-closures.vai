@@ -1,0 +1,17 @@
+pub def adder(n: i32) -> impl Fn(i32) -> i32
+  move |x| x + n
+end
+
+pub def measure(name: String) -> std.thread.JoinHandle<usize>
+  std.thread.spawn do move
+    println("measuring #{name}")
+    name.len()
+  end
+end
+
+pub def tagger(tag: String) -> impl Fn(&str) -> String
+  do move |text: &str|
+    upper = text.to_uppercase()
+    "#{tag}: #{upper}"
+  end
+end

@@ -1,0 +1,13 @@
+pub def twice(f: impl Fn(i32) -> i32, x: i32) -> i32
+  f(f(x))
+end
+
+pub def run_all(tasks: Vec<Box<dyn FnMut()>>)
+  for mut task in tasks
+    task()
+  end
+end
+
+pub def run_once(f: F) -> u32 where F: FnOnce() -> u32
+  f()
+end

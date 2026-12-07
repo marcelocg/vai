@@ -1,0 +1,33 @@
+pub struct Counter
+  count: u32
+end
+
+impl Counter
+  pub def self.new() -> Counter
+    Counter { count: 0 }
+  end
+
+  pub def get() -> u32
+    @count
+  end
+
+  pub def mut bump()
+    @count = @count + 1
+  end
+
+  pub def own finish() -> u32
+    @count
+  end
+end
+
+pub def bumped() -> u32
+  counter = Counter.new()
+  counter.bump() # ~ERROR E0596
+  counter.get()
+end
+
+pub def finished() -> u32
+  counter = Counter.new()
+  total = counter.finish()
+  total + counter.get() # ~ERROR E0382
+end

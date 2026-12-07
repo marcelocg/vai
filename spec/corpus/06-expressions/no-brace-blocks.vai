@@ -1,0 +1,3 @@
+pub def doubled(xs: &[i32]) -> Vec<i32>
+  xs.iter().map { |x| x * 2 }.collect() # ~ERROR V0603
+end

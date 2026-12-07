@@ -1,0 +1,9 @@
+pub def scaled(xs: &[i32], factor: i32) -> Vec<i32>
+  scale = |x: &i32| x * factor
+  xs.iter().map(scale).collect()
+end
+
+pub def answer() -> i32
+  make = || 42
+  make()
+end

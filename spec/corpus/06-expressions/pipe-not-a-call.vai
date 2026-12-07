@@ -1,0 +1,16 @@
+pub def double(n: i32) -> i32
+  n * 2
+end
+
+pub def add(n: i32, m: i32) -> i32
+  n + m
+end
+
+pub def bad(n: i32) -> i32
+  a = n |> double # ~ERROR V0601
+  b = n |> .pow(2) # ~ERROR V0601
+  c = n |> |x| x + 1 # ~ERROR V0601
+  d = n |> add(1, _) # ~ERROR V0601
+  e = n |> double() + 1 # ~ERROR V0601
+  a + b + c + d + e
+end

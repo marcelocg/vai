@@ -1,0 +1,13 @@
+pub struct Report
+  lines: Vec<String>
+end
+
+impl Report
+  pub def mut add_line(text: String, indent: usize)
+    @lines.push(" ".repeat(indent) + &text)
+  end
+
+  pub def mut add(name: &str)
+    name |> String.from() |> self.add_line(2)
+  end
+end

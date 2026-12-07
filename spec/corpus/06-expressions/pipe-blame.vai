@@ -1,0 +1,7 @@
+pub def loud(text: &str) -> String
+  text.to_uppercase()
+end
+
+pub def shout(name: &str) -> usize
+  name |> loud() # ~ERROR E0308
+end

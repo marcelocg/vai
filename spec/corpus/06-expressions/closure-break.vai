@@ -1,0 +1,8 @@
+pub def print_until_negative(xs: &[i32])
+  xs.iter().for_each do |x|
+    if *x < 0
+      break # ~ERROR E0267
+    end
+    println("#{x}")
+  end
+end
