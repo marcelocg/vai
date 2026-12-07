@@ -7,8 +7,3 @@ pub fn sign(n: i32) -> &'static str {
         "zero"
     }
 }
-
-pub fn magnitude(n: i32) -> i32 {
-    let size = if n < 0 { -n } else { n };
-    size
-}
