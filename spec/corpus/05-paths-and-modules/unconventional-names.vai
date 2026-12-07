@@ -1,0 +1,14 @@
+pub def get() -> HTTP
+  HTTP::Get
+end
+
+pub def post() -> HTTP
+  HTTP.Post # ~ERROR E0423
+end
+
+rust {
+pub enum HTTP {
+    Get,
+    Post,
+}
+}

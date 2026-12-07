@@ -1,0 +1,27 @@
+pub mod config
+  pub LIMIT: u32 = 10
+
+  pub struct Settings
+    pub limit: u32
+  end
+
+  impl Settings
+    pub def self.new() -> Self
+      Self { limit: crate.config.LIMIT }
+    end
+
+    pub def self.strict() -> Self
+      Self.new()
+    end
+  end
+
+  pub mod defaults
+    pub def limit() -> u32
+      super.LIMIT
+    end
+  end
+end
+
+pub def settings() -> config.Settings
+  config.Settings.strict()
+end
