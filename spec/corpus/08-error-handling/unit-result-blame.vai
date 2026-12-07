@@ -5,3 +5,7 @@ end
 pub def run() -> Result<()> # ~ERROR E0308
   println("running")
 end
+
+pub def stop() -> Result<()> # ~ERROR E0308
+  return
+end
