@@ -58,7 +58,7 @@ pub fn area(width: u32, height: u32) {
 }
 ```
 
-A closure's last expression is always its Tail value, with or without a return type:
+A closure's last expression is always its Tail value:
 
 <!-- corpus: 08-error-handling/closure-tails -->
 ```vai
@@ -172,7 +172,7 @@ pub fn finish(out: &mut Vec<u8>) -> std::io::Result<()> {
 }
 ```
 
-A Unit-result function can't use a `Result` as its Tail value. To pass one on, write `return f.flush()` or `f.flush()?`. A last line that is a `Result` with no `?` drops its error. rustc warns about this (`unused_must_use`), and vai reports the warning as an error:
+A Unit-result function can't use a `Result` as its Tail value. To pass one on, write `return f.flush()` or `f.flush()?`. A last line that is a `Result` with no `?` drops its error. rustc warns about this (`unused_must_use`). In a Unit-result function, vai reports that warning as an error (ADR 0007):
 
 <!-- corpus: 08-error-handling/unit-result-dropped-error -->
 ```vai
@@ -196,7 +196,7 @@ pub fn save(out: &mut Vec<u8>) -> std::io::Result<()> {
 
 The rule reads only the spelling of the return type. A type alias that hides the `()`, such as `type Res = Result<(), E>`, doesn't make a Unit-result function, and a local type named `Result` does.
 
-**Blame span:** the return type, for the appended `Ok(())` and for a bare `return`. Here `Result` is a local enum, so `Ok(())` has the wrong type:
+**Blame span:** the return type, for the appended `Ok(())` and for a bare `return`. Here `Result` is a local enum, so `Ok(())` has the wrong type in both functions:
 
 <!-- corpus: 08-error-handling/unit-result-blame -->
 ```vai
@@ -206,6 +206,10 @@ end
 
 pub def run() -> Result<()> # ~ERROR E0308
   println("running")
+end
+
+pub def stop() -> Result<()> # ~ERROR E0308
+  return
 end
 ```
 
@@ -218,11 +222,15 @@ pub fn run() -> Result<()> {
     println!("running");
     Ok(())
 }
+
+pub fn stop() -> Result<()> {
+    return Ok(());
+}
 ```
 
 ## Optional shorthand
 
-In a type, `T?` means `Option<T>`. The `?` wraps everything to its left, up to the enclosing `<`, `(` or `,`:
+In a type, `T?` means `Option<T>`. The `?` wraps everything to its left:
 
 | vai | Generated Rust |
 |---|---|
@@ -322,11 +330,14 @@ pub struct Label {
 }
 ```
 
-Open: what `?` wraps in function types and bounds (`fn(i32) -> i32?`, `impl Fn() -> i32?`), `T?` together with `from`, whether vai warns about `T??`, Blocks whose return type is a Unit-result type, and how a type alias is written ([#71](https://github.com/marcelocg/vai/issues/71)).
+Open: what `?` wraps in function types, bounds, arrays and tuples (`fn(i32) -> i32?`, `[T?; 3]`), `T?` together with `from`, whether vai warns about `T??`, Blocks with a Unit-result return type, and how a type alias is written ([#71](https://github.com/marcelocg/vai/issues/71)).
 
 ## Rejected alternatives
 
-vai keeps Rust's `Result`, `Option`, `?`, `.unwrap()` and `.expect()`. It doesn't wrap a Tail value in `Ok` for you: only a Unit-result function gets an `Ok`, and only `Ok(())`.
+vai keeps Rust's `Result`, `Option`, `?`, `.unwrap()` and `.expect()`.
+
+- The last line isn't chosen as the Tail value by whether it ends in `?`. A syntactic compiler can't tell a unit line (`println(…)`) from one that returns a `Result` (`f.flush()`), so the signature decides.
+- A Tail value isn't wrapped in `Ok` for you, because that would need types (ADR 0006). Only a Unit-result function gets an `Ok`, and only `Ok(())`.
 
 <!-- corpus: 08-error-handling/no-implicit-ok -->
 ```vai
@@ -341,6 +352,10 @@ pub fn answer() -> Result<i32, String> {
 }
 ```
 
-> **For Ruby developers:** there is no `rescue`, and no raising `parse!()` beside `parse()`. A name can't end in `!` (`V0104`, chapter 01). Panics stay visible as `.unwrap()` and `.expect()`.
+> **For Ruby developers:** there is no `rescue`: it would wrap the body in a closure, which changes what `return`, `?` and borrows mean, and stable Rust has no `try` blocks. There is no raising `parse!()` beside `parse()` either. A name can't end in `!` (`V0104`, chapter 01). Panics stay visible as `.unwrap()` and `.expect()`.
 
-> **For Elixir developers:** there are no `{:ok, x}` tuples (`V0105`, chapter 01) and no `with`. Match on `Ok(x)`, `Err(e)`, `Some(x)` and `None`, use `?`, or use let-else (chapter 07).
+> **For Elixir developers:** there are no `{:ok, x}` tuples (`V0105`, chapter 01) and no `with` (ADR 0012). Match on `Ok(x)`, `Err(e)`, `Some(x)` and `None`, use `?`, or use let-else (chapter 07).
+
+## vai error codes
+
+This chapter defines none. It refers to `V0104` and `V0105` from chapter 01.
