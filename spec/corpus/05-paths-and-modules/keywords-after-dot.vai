@@ -1,0 +1,9 @@
+use std.ops.Range
+
+pub struct Game
+  pub match: u32
+end
+
+pub def score(game: &Game, range: Range<u32>) -> u32
+  game.match + range.end + u32.from(true)
+end

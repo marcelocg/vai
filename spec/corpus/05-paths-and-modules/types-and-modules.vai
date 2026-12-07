@@ -1,0 +1,23 @@
+use std.cmp.Ordering
+
+pub def stock() -> std.collections.HashMap<String, u32>
+  mut stock = std.collections.HashMap.new()
+  stock.insert(String.from("apples"), u32.MAX)
+  stock
+end
+
+pub def earlier?(a: i64, b: i64) -> bool
+  a.cmp(&b) == Ordering.Less
+end
+
+pub def letter() -> Option<char>
+  char.from_u32(65)
+end
+
+pub def circle(radius: f64) -> f64
+  std.f64.consts.PI * radius * radius
+end
+
+pub def drain(items: &mut Vec<u8>) -> Vec<u8>
+  std.mem.take(items)
+end

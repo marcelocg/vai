@@ -1,0 +1,25 @@
+pub struct Account
+  pub owner: String
+  pub(crate) id: u64
+  balance: i64
+end
+
+impl Account
+  pub def self.open(owner: String) -> Account
+    Account { owner, id: 1, balance: 0 }
+  end
+
+  pub def balance() -> i64
+    @balance
+  end
+end
+
+mod audit
+  pub(super) def check(account: &super.Account) -> bool
+    account.id > 0
+  end
+end
+
+pub def valid?(account: &Account) -> bool
+  audit.check(account)
+end

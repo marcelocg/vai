@@ -1,0 +1,17 @@
+pub struct Point
+  pub x: i32
+end
+
+impl Point
+  pub def self.origin() -> Point
+    Point { x: 0 }
+  end
+
+  pub def doubled() -> i32
+    self.x * 2 + @x.abs()
+  end
+end
+
+pub def readings(point: &Point, names: &[String]) -> (i32, usize, usize, i32)
+  (point.x.abs(), names[0].trim().len(), String.from("ab").len(), Point.origin().x)
+end

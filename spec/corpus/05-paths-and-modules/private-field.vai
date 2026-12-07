@@ -1,0 +1,13 @@
+mod vault
+  pub struct Safe
+    code: u32
+  end
+
+  pub def safe() -> Safe
+    Safe { code: 1234 }
+  end
+end
+
+pub def peek() -> u32
+  vault.safe().code # ~ERROR E0616
+end
