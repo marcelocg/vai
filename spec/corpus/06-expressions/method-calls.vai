@@ -1,0 +1,28 @@
+pub struct Counter
+  count: u32
+end
+
+impl Counter
+  pub def self.new() -> Counter
+    Counter { count: 0 }
+  end
+
+  pub def get() -> u32
+    @count
+  end
+
+  pub def mut bump()
+    @count = @count + 1
+  end
+
+  pub def own finish() -> u32
+    @count
+  end
+end
+
+pub def run() -> u32
+  mut counter = Counter.new()
+  counter.bump()
+  before = counter.get()
+  before + counter.finish()
+end

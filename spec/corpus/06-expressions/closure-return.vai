@@ -1,0 +1,9 @@
+pub def positives(xs: &[i32]) -> Vec<i32>
+  xs.iter().filter_map do |x|
+    if *x <= 0
+      return None
+    end
+    Some(*x)
+  end
+  .collect()
+end

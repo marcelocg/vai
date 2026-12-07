@@ -1,0 +1,23 @@
+pub def double(n: i32) -> i32
+  n * 2
+end
+
+pub def add(n: i32, m: i32) -> i32
+  n + m
+end
+
+pub def total(xs: &[i32]) -> i32
+  xs.iter().sum()
+end
+
+pub def fill(buf: &mut Vec<i32>)
+  buf.push(1)
+end
+
+pub def run(n: i32) -> i32
+  mut buf = Vec.new()
+  &mut buf |> fill()
+  doubled = n |> double() |> add(3)
+  sum = &buf |> total()
+  doubled + sum
+end

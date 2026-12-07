@@ -1,0 +1,3 @@
+pub def show(name: &str)
+  name |> println() # ~ERROR
+end

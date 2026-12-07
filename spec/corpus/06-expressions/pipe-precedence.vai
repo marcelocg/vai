@@ -1,0 +1,23 @@
+pub def double(n: i32) -> i32
+  n * 2
+end
+
+pub def read(path: &str) -> Result<String, String>
+  Ok(path.to_uppercase())
+end
+
+pub def parse(text: String) -> Result<usize, String>
+  Ok(text.len())
+end
+
+pub def size(path: &str) -> Result<usize, String>
+  Ok(path |> read()? |> parse()?)
+end
+
+pub def check(n: i32, limit: i32) -> bool
+  -n |> double() > limit && n * 2 |> double() != 0
+end
+
+pub def window(lo: i32, hi: i32) -> std.ops.Range<i32>
+  lo |> double()...hi
+end

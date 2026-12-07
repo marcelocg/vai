@@ -1,0 +1,8 @@
+pub def double(n: i32) -> i32
+  n * 2
+end
+
+pub def traced(n: i32, ok: bool) -> i32
+  ok |> assert()
+  n |> dbg() |> double()
+end

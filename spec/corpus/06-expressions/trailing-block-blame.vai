@@ -1,0 +1,6 @@
+pub def labels(xs: &[i32]) -> Vec<String>
+  xs.iter().map do |x| # ~ERROR E0308
+    doubled = x * 2
+    "#{x} -> #{doubled}"
+  end
+end
