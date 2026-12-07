@@ -10,6 +10,10 @@ pub fn is_earlier(a: i64, b: i64) -> bool {
     a.cmp(&b) == Ordering::Less
 }
 
+pub fn blank() -> String {
+    Default::default()
+}
+
 pub fn letter() -> Option<char> {
     char::from_u32(65)
 }

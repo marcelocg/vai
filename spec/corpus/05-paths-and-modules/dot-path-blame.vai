@@ -6,6 +6,10 @@ pub def load(fs: &Path) -> io.Result<String>
   fs.read_to_string(fs) # ~ERROR E0599
 end
 
+pub def empty(a: &mut Vec<u8>)
+  std.mem.clear(a) # ~ERROR E0425
+end
+
 pub def size(path: &Path) -> io.Result<u64>
   Ok(fs.metadata(path)?.len())
 end
